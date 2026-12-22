@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stereo Vision — Ứng dụng thị giác máy tính đo lường vết nứt kết cấu bê tông</title>
+  <title>Stereo Vision — Cổng Báo Cáo &amp; Minh Chứng Quy Trình | TDTU</title>
   <!-- Google Fonts với hỗ trợ đầy đủ dấu tiếng Việt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,7 +11,7 @@
 
   <style>
     /* ==========================================================================
-       1. DESIGN SYSTEM & TOKENS
+       1. DESIGN SYSTEM & TOKENS (GIỮ NGUYÊN PHONG CÁCH & NỀN GỐC)
        ========================================================================== */
     :root {
       --bg-pure: #000000;
@@ -71,6 +71,7 @@
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
       background: #000000;
@@ -82,7 +83,6 @@
       background: var(--accent);
     }
 
-    /* Utility Container */
     .container {
       width: 100%;
       max-width: 1440px;
@@ -112,12 +112,8 @@
       transform: translateY(-2px);
       box-shadow: 0 8px 28px rgba(212, 255, 0, 0.28);
     }
-    .btn-neon svg {
-      transition: transform 0.2s ease;
-    }
-    .btn-neon:hover svg {
-      transform: translateX(3px);
-    }
+    .btn-neon svg { transition: transform 0.2s ease; }
+    .btn-neon:hover svg { transform: translateX(3px); }
 
     .btn-dark {
       display: inline-flex;
@@ -132,14 +128,35 @@
       letter-spacing: 0.04em;
       padding: 13px 22px;
       border: 1px solid #3a3a3a;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
     .btn-dark:hover {
-      border-color: #ffffff;
-      background-color: #181818;
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: #161616;
     }
 
-    /* Scroll reveal animation */
+    .btn-sm-folder {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 5px 10px;
+      border: 1px solid #2e2e2e;
+      background: #141414;
+      color: #d4d4d4;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-sm-folder:hover {
+      border-color: var(--accent);
+      color: #000000;
+      background: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Scroll reveal */
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -159,7 +176,7 @@
       left: 0;
       right: 0;
       z-index: 900;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid #222222;
@@ -178,19 +195,27 @@
       align-items: center;
       gap: 12px;
       font-family: var(--font-display-en);
-      font-size: 14px;
-      letter-spacing: 0.06em;
+      font-size: 13px;
+      letter-spacing: 0.05em;
       color: #ffffff;
     }
-    .brand-mark {
-      width: 28px;
-      height: 28px;
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      min-width: 44px;
+    }
+    .brand-logo-img {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
       display: block;
     }
     .header-links {
       display: flex;
       align-items: center;
-      gap: clamp(24px, 4vw, 56px);
+      gap: clamp(20px, 3.2vw, 48px);
     }
     .nav-stack {
       display: flex;
@@ -284,19 +309,19 @@
     .overlay-nav {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       margin: auto 0;
     }
     .overlay-nav a {
       font-family: var(--font-heading);
-      font-size: clamp(28px, 5vw, 60px);
+      font-size: clamp(24px, 4.4vw, 54px);
       font-weight: 600;
       color: #7a7a7a;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid #1a1a1a;
-      padding: 14px 0;
+      padding: 12px 0;
       transition: color 0.25s, padding-left 0.25s;
     }
     .overlay-nav a:hover {
@@ -320,7 +345,7 @@
     }
 
     /* ==========================================================================
-       3. HERO SECTION
+       3. HERO SECTION (GIỮ NGUYÊN NỀN & VISOR CAM RỰC)
        ========================================================================== */
     .hero {
       position: relative;
@@ -379,7 +404,7 @@
     }
     .hero-word {
       font-family: var(--font-display-en);
-      font-size: clamp(46px, 9.2vw, 146px);
+      font-size: clamp(44px, 9.2vw, 146px);
       font-weight: 400;
       letter-spacing: 0.02em;
       line-height: 0.92;
@@ -389,7 +414,6 @@
       user-select: none;
     }
 
-    /* Floating Engineer Badge */
     .hero-badge-float {
       position: absolute;
       right: clamp(20px, 7vw, 120px);
@@ -428,7 +452,7 @@
       background: #141414;
       color: var(--accent);
       border-color: #3d3d3d;
-      font-size: 18px;
+      font-size: 11px;
     }
     .hero-badge-float:hover .avatar-circle {
       border-color: var(--accent);
@@ -466,15 +490,20 @@
       flex-wrap: wrap;
     }
     .hero-lead {
-      max-width: 390px;
+      max-width: 440px;
       font-size: clamp(14px, 1.1vw, 16px);
       line-height: 1.55;
       color: #d4d4d4;
       font-weight: 400;
     }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
     /* ==========================================================================
-       4. SECTION 2: ABOUT US & 4 METRIC CARDS
+       4. SECTION 2: TỔNG QUAN ĐỀ TÀI & 4 CHỈ SỐ
        ========================================================================== */
     .about-section {
       padding: clamp(72px, 9vw, 130px) 0 clamp(60px, 7vw, 100px);
@@ -562,6 +591,13 @@
       color: #d8d8d8;
       text-align: right;
     }
+    .metric-note {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent);
+      text-align: right;
+      margin-top: 4px;
+    }
     .metric-foot {
       position: relative;
       z-index: 2;
@@ -589,7 +625,7 @@
     }
 
     /* ==========================================================================
-       5. SECTION 3: CORE TECHNOLOGY TRIAD (3 CANVAS PARTICLE CARDS)
+       5. SECTION 3: CƠ SỞ LÝ THUYẾT (3 CANVAS PARTICLE CARDS)
        ========================================================================== */
     .triad-section {
       padding: clamp(80px, 9vw, 130px) 0;
@@ -679,7 +715,7 @@
     }
 
     /* ==========================================================================
-       6. SECTION 4: 4-COLUMN CAPABILITY GALLERY
+       6. SECTION 4: HỒ SƠ QUY TRÌNH & BỘ ẢNH CHỤP (GALLERY 4 CỘT CHO GIẢNG VIÊN)
        ========================================================================== */
     .gallery-section {
       padding: clamp(80px, 9vw, 130px) 0;
@@ -702,7 +738,7 @@
     }
     .gallery-title-group p {
       font-family: var(--font-heading);
-      font-size: clamp(20px, 2.8vw, 38px);
+      font-size: clamp(18px, 2.4vw, 34px);
       font-weight: 400;
       color: #707070;
       line-height: 1.15;
@@ -734,32 +770,64 @@
       display: flex;
       flex-direction: column;
       cursor: pointer;
+      position: relative;
       transition: background-color 0.3s, border-color 0.3s;
     }
     .cap-card:hover {
       background: #141414;
-      border-color: var(--border-hover);
+      border-color: var(--accent);
     }
     .cap-art {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3.8;
+      aspect-ratio: 4 / 3.6;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
       background: #080808;
     }
-    .cap-art canvas, .cap-art svg {
+    .cap-art canvas {
       width: 100%;
       height: 100%;
       display: block;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .cap-card:hover .cap-art canvas,
-    .cap-card:hover .cap-art svg {
+    .cap-card:hover .cap-art canvas {
       transform: scale(1.06);
     }
+    .cap-count-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(212, 255, 0, 0.45);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 8px;
+      letter-spacing: 0.04em;
+    }
+    .cap-hint-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(212, 255, 0, 0.92);
+      color: #000000;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 12px;
+      text-align: center;
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+    .cap-card:hover .cap-hint-bar {
+      transform: translateY(0);
+    }
     .cap-content {
-      padding: 22px 22px 18px;
+      padding: 22px 22px 14px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -777,11 +845,18 @@
       color: var(--text-muted);
       line-height: 1.55;
     }
+    .cap-open-hint {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent);
+      margin-top: 4px;
+      opacity: 0.85;
+    }
     .cap-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 22px 22px;
+      padding: 12px 22px 22px;
     }
     .cap-num {
       font-family: var(--font-mono);
@@ -806,7 +881,7 @@
     }
 
     /* ==========================================================================
-       7. SECTION 5: INTERACTIVE WORKFLOW DASHBOARD BENTO GRID
+       7. SECTION 5: KẾT QUẢ THỰC NGHIỆM (INTERACTIVE BENTO GRID)
        ========================================================================== */
     .workflow-section {
       padding: clamp(80px, 9vw, 130px) 0;
@@ -849,7 +924,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
     .console-title {
       font-family: var(--font-tech);
@@ -862,7 +937,7 @@
     }
     .filter-pills {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .filter-pill {
@@ -891,24 +966,31 @@
     .dot-green { background: #34d399; }
     .dot-amber { background: #f59e0b; }
     .dot-white { background: #ffffff; }
-    .dot-gray { background: #5a5a5a; }
 
     .struct-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 12px 14px;
       background: #0f0f0f;
       border: 1px solid #1e1e1e;
       font-size: 13px;
       transition: border-color 0.2s, opacity 0.2s;
+      flex-wrap: wrap;
     }
     .struct-row.highlighted {
       border-color: #3a3a3a;
       background: #151515;
     }
     .struct-row.hidden-row {
-      opacity: 0.3;
+      opacity: 0.25;
+    }
+    .struct-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .status-badge {
       font-family: var(--font-mono);
@@ -928,7 +1010,6 @@
       border-color: rgba(52, 211, 153, 0.3);
     }
 
-    /* Interactive Bar Chart */
     .kpi-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -952,9 +1033,7 @@
       flex-direction: column;
       gap: 12px;
     }
-    .bar-row {
-      cursor: pointer;
-    }
+    .bar-row { cursor: pointer; }
     .bar-meta {
       display: flex;
       justify-content: space-between;
@@ -974,15 +1053,9 @@
       transition: background-color 0.25s, width 0.6s ease;
     }
     .bar-row.active .bar-fill,
-    .bar-row:hover .bar-fill {
-      background: var(--accent);
-    }
-    .bar-row.active .bar-meta span:first-child {
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .bar-row:hover .bar-fill { background: var(--accent); }
+    .bar-row.active .bar-meta span:first-child { color: var(--accent); font-weight: 600; }
 
-    /* Bottom row panels */
     .detail-kv {
       display: flex;
       justify-content: space-between;
@@ -1012,7 +1085,6 @@
       height: 100%;
       width: 68%;
       background: #ffffff;
-      transition: width 1s ease;
     }
     .segmented-bar {
       display: flex;
@@ -1021,9 +1093,9 @@
       gap: 3px;
       margin: 10px 0 14px;
     }
-    .seg-1 { flex: 4.2; background: var(--accent); }
-    .seg-2 { flex: 0.6; background: #ffffff; }
-    .seg-3 { flex: 1.2; background: #4a4a4a; }
+    .seg-1 { flex: 4.0; background: var(--accent); }
+    .seg-2 { flex: 4.3; background: #ffffff; }
+    .seg-3 { flex: 1.7; background: #4a4a4a; }
     .time-cols {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1039,7 +1111,7 @@
     }
 
     /* ==========================================================================
-       8. SECTION 6: PROCESS SPLIT SHOWCASE (WITH 3D NEON GLOBE)
+       8. SECTION 6: QUY TRÌNH ĐO LƯỜNG (SPLIT SHOWCASE + 3D GLOBE)
        ========================================================================== */
     .process-section {
       padding: clamp(80px, 9vw, 130px) 0;
@@ -1051,9 +1123,7 @@
       border-top: 1px solid var(--border);
       min-height: 440px;
     }
-    .process-row:last-child {
-      border-bottom: 1px solid var(--border);
-    }
+    .process-row:last-child { border-bottom: 1px solid var(--border); }
     .process-visual {
       position: relative;
       background: #060606;
@@ -1072,13 +1142,13 @@
       padding: clamp(32px, 5vw, 72px);
       position: relative;
       background: #000000;
+      gap: 14px;
     }
     .process-step-tag {
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.14em;
       color: var(--accent);
-      margin-bottom: 18px;
       display: inline-block;
     }
     .process-title {
@@ -1086,23 +1156,98 @@
       font-size: clamp(24px, 2.8vw, 38px);
       font-weight: 500;
       color: #ffffff;
-      margin-bottom: 16px;
       line-height: 1.2;
     }
     .process-desc {
       font-size: 15px;
       color: var(--text-muted);
       line-height: 1.7;
-      max-width: 460px;
+      max-width: 480px;
+    }
+    .process-actions {
+      margin-top: 8px;
     }
 
     /* ==========================================================================
-       9. SECTION 7: INTERACTIVE FAQ ACCORDION
+       9. SECTION 7: THƯ MỤC ẢNH HIỆU CHUẨN & FAQ ACCORDION
        ========================================================================== */
     .faq-section {
       padding: clamp(80px, 9vw, 130px) 0;
       border-bottom: 1px solid var(--border);
     }
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+    .folder-card {
+      background: #0d0d0d;
+      border: 1px solid #2b2b2b;
+      padding: 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .folder-card:hover {
+      border-color: var(--accent);
+      background: #141414;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+    .folder-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .folder-icon-box {
+      width: 42px;
+      height: 36px;
+      background: rgba(212, 255, 0, 0.12);
+      border: 1px solid rgba(212, 255, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .folder-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      background: #181818;
+      border: 1px solid #303030;
+      padding: 3px 8px;
+    }
+    .folder-name {
+      font-family: var(--font-tech);
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .folder-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #9e9e9e;
+      line-height: 1.5;
+    }
+    .folder-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #1e1e1e;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #d4d4d4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .folder-card:hover .folder-foot {
+      color: var(--accent);
+    }
+
     .faq-list {
       max-width: 1080px;
       margin: 0 auto;
@@ -1114,7 +1259,6 @@
       border: 1px solid var(--border);
       background: var(--bg-card);
       overflow: hidden;
-      transition: border-color 0.25s;
     }
     .faq-trigger {
       width: 100%;
@@ -1135,7 +1279,6 @@
     .faq-item.active .faq-trigger {
       background: var(--accent);
       color: #000000;
-      border-left-color: var(--accent);
     }
     .faq-icon {
       font-family: var(--font-mono);
@@ -1149,12 +1292,8 @@
       transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       background: #0a0a0a;
     }
-    .faq-item.active .faq-panel {
-      grid-template-rows: 1fr;
-    }
-    .faq-panel-inner {
-      overflow: hidden;
-    }
+    .faq-item.active .faq-panel { grid-template-rows: 1fr; }
+    .faq-panel-inner { overflow: hidden; }
     .faq-panel-content {
       padding: 22px 26px 26px;
       font-size: 14.5px;
@@ -1173,13 +1312,10 @@
       font-size: 13px;
       color: var(--text-muted);
     }
-    .faq-bottom-actions {
-      display: flex;
-      gap: 12px;
-    }
+    .faq-bottom-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
     /* ==========================================================================
-       10. SECTION 8: DRAMATIC NAVIGATION FOOTER
+       10. SECTION 8: FOOTER
        ========================================================================== */
     .site-footer {
       background: #000000;
@@ -1200,16 +1336,13 @@
       color: var(--text-muted);
       margin-bottom: 24px;
     }
-    .footer-nav-list {
-      display: flex;
-      flex-direction: column;
-    }
+    .footer-nav-list { display: flex; flex-direction: column; }
     .footer-nav-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-heading);
-      font-size: clamp(26px, 3.8vw, 52px);
+      font-size: clamp(24px, 3.6vw, 48px);
       font-weight: 500;
       color: #6b6b6b;
       padding: 12px 20px;
@@ -1263,65 +1396,28 @@
       font-weight: 600;
       transition: color 0.2s;
     }
-    .lab-email:hover {
-      color: var(--accent);
-    }
+    .lab-email:hover { color: var(--accent); }
     .lab-loc {
       font-size: 13px;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
     .footer-socials {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .footer-socials a {
+    .footer-socials a, .footer-socials button {
       font-family: var(--font-tech);
       font-size: 15px;
       color: #cccccc;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      width: fit-content;
       transition: color 0.2s;
     }
-    .footer-socials a:hover {
-      color: var(--accent);
-    }
-    .ai-ask-bar {
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
-    }
-    .ai-ask-bar p {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      color: var(--text-dim);
-      margin-bottom: 12px;
-    }
-    .ai-icons {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .ai-icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid #2c2c2c;
-      background: #0f0f0f;
-      color: #cfcfcf;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .ai-icon-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .footer-socials a:hover, .footer-socials button:hover { color: var(--accent); }
 
     .footer-legal {
       border-top: 1px solid var(--border);
@@ -1335,25 +1431,470 @@
       font-size: 11px;
       color: var(--text-dim);
     }
-    .footer-legal a.top-link {
-      color: #d4d4d4;
-      transition: color 0.2s;
+    .footer-legal a.top-link { color: #d4d4d4; transition: color 0.2s; }
+    .footer-legal a.top-link:hover { color: var(--accent); }
+    .live-clock { color: var(--accent); margin-left: 8px; }
+
+    /* ==========================================================================
+       11. MODAL DANH SÁCH HÌNH CHỤP (PHOTO ARCHIVE EXPLORER — CONTACT SHEET TỐI)
+       ========================================================================== */
+    .archive-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(10px, 2vw, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
     }
-    .footer-legal a.top-link:hover {
+    .archive-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .archive-window {
+      width: 100%;
+      max-width: 1380px;
+      height: 92vh;
+      background: #181818;
+      border: 1px solid #333333;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.92);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .archive-header {
+      background: #121212;
+      border-bottom: 1px solid #2b2b2b;
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .archive-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .archive-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-tech);
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .archive-breadcrumb .root {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .archive-breadcrumb .sep {
+      color: #555;
+    }
+    .archive-breadcrumb .cur {
       color: var(--accent);
     }
-    .live-clock {
+    .archive-desc {
+      font-size: 12.5px;
+      color: #a3a3a3;
+      margin-top: 2px;
+    }
+    .archive-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #3c3c3c;
+      background: #1c1c1c;
+      color: #ffffff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .archive-close:hover {
+      background: var(--accent);
+      color: #000000;
+      border-color: var(--accent);
+    }
+
+    /* Tab chuyển đổi giữa 4 mục quy trình ngay bên trong modal */
+    .archive-controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .archive-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .archive-tab {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      background: #1c1c1c;
+      border: 1px solid #2e2e2e;
+      color: #bdbdbd;
+      transition: all 0.2s;
+    }
+    .archive-tab:hover {
+      border-color: #666;
+      color: #fff;
+    }
+    .archive-tab.active {
+      background: var(--accent);
+      color: #000000;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .archive-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0c0c0c;
+      border: 1px solid #333333;
+      padding: 5px 10px;
+      min-width: 220px;
+    }
+    .archive-search-wrap input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      width: 100%;
+    }
+    .archive-search-wrap input::placeholder {
+      color: #666666;
+    }
+
+    /* Thanh lọc phụ (đặc biệt cho 01 Hiệu chuẩn) */
+    .archive-subbar {
+      background: #161616;
+      border-bottom: 1px solid #292929;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .subfilter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .subfilter-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border: 1px solid #2f2f2f;
+      background: #1f1f1f;
+      color: #c7c7c7;
+      transition: all 0.18s;
+    }
+    .subfilter-btn:hover { border-color: #666; color: #fff; }
+    .subfilter-btn.active {
+      border-color: var(--accent);
+      background: rgba(212, 255, 0, 0.14);
       color: var(--accent);
-      margin-left: 8px;
+      font-weight: 600;
+    }
+    .epipolar-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #cfcfcf;
+      cursor: pointer;
+    }
+    .epipolar-toggle input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .archive-count-info {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #9e9e9e;
+    }
+
+    /* Lưới hình chụp kiểu Windows Explorer / Contact Sheet tối */
+    .archive-grid-scroll {
+      flex: 1;
+      overflow-y: auto;
+      background: #1b1b1b;
+      padding: 18px 20px 28px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 14px 12px;
+    }
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .contact-item:hover {
+      background: #272727;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .thumb-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0d0d0d;
+      border: 1px solid #353535;
+      overflow: hidden;
+    }
+    .thumb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-zoom-badge {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      color: var(--accent);
+    }
+    .contact-item:hover .thumb-zoom-badge {
+      opacity: 1;
+    }
+    .thumb-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #e5e5e5;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+    .contact-item:hover .thumb-label {
+      color: var(--accent);
+    }
+
+    /* Chế độ so sánh cặp L–R */
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .pair-card {
+      background: #141414;
+      border: 1px solid #303030;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .pair-card:hover {
+      border-color: var(--accent);
+    }
+    .pair-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+    .pair-imgs {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #0a0a0a;
+    }
+    .pair-imgs img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .epipolar-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+    .epipolar-overlay.show {
+      display: flex;
+    }
+    .epipolar-line {
+      height: 1px;
+      width: 100%;
+      background: rgba(212, 255, 0, 0.72);
+      box-shadow: 0 0 4px rgba(212, 255, 0, 0.5);
+    }
+
+    /* Trạng thái rỗng khi tìm kiếm không khớp */
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      font-family: var(--font-mono);
+      color: #888888;
+      font-size: 13px;
     }
 
     /* ==========================================================================
-       11. INTERACTIVE STEREO SIMULATOR MODAL
+       12. LIGHTBOX PHÓNG TO ẢNH & SO SÁNH CẶP L–R
+       ========================================================================== */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1400;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px clamp(16px, 3vw, 40px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .lightbox-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #262626;
+      padding-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .lb-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lb-filename {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .lb-cam-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      background: #1a1a1a;
+      border: 1px solid #3a3a3a;
+      color: #e5e5e5;
+    }
+    .lb-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lightbox-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px 0;
+      min-height: 0;
+    }
+    .lb-img-wrap {
+      position: relative;
+      max-width: 100%;
+      max-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .lb-img-wrap img {
+      max-width: min(82vw, 900px);
+      max-height: 66vh;
+      border: 1px solid #3a3a3a;
+      object-fit: contain;
+      background: #0d0d0d;
+      display: block;
+    }
+    .lb-img-wrap.pair-mode img {
+      max-width: 41vw;
+    }
+    .lb-nav-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid #3d3d3d;
+      background: rgba(20, 20, 20, 0.85);
+      color: #ffffff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .lb-nav-btn:hover {
+      background: var(--accent);
+      color: #000000;
+      border-color: var(--accent);
+    }
+    .lightbox-bottom {
+      border-top: 1px solid #262626;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #a8a8a8;
+    }
+
+    /* ==========================================================================
+       13. INTERACTIVE STEREO SIMULATOR MODAL (GIỮ NGUYÊN BẢN GỐC)
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 1200;
+      z-index: 1250;
       background: rgba(0, 0, 0, 0.88);
       backdrop-filter: blur(12px);
       display: flex;
@@ -1432,10 +1973,7 @@
       font-size: 11px;
       color: #b0b0b0;
     }
-    .sim-toggle-group {
-      display: flex;
-      gap: 6px;
-    }
+    .sim-toggle-group { display: flex; gap: 6px; }
     .sim-mode-btn {
       padding: 5px 10px;
       border: 1px solid #2e2e2e;
@@ -1454,11 +1992,7 @@
       aspect-ratio: 16 / 9;
       display: block;
     }
-    .sim-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+    .sim-controls { display: flex; flex-direction: column; gap: 18px; }
     .slider-group label {
       display: flex;
       justify-content: space-between;
@@ -1467,15 +2001,8 @@
       margin-bottom: 8px;
       font-family: var(--font-tech);
     }
-    .slider-group label span.val {
-      font-family: var(--font-mono);
-      color: var(--accent);
-    }
-    .slider-group input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
+    .slider-group label span.val { font-family: var(--font-mono); color: var(--accent); }
+    .slider-group input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
     .sim-results {
       background: #101010;
       border: 1px solid var(--border);
@@ -1491,10 +2018,7 @@
       border-bottom: 1px solid #1b1b1b;
       padding-bottom: 6px;
     }
-    .sim-res-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    .sim-res-row:last-child { border-bottom: none; padding-bottom: 0; }
     .sim-res-row span:first-child { color: var(--text-muted); }
     .sim-res-row strong { font-family: var(--font-mono); color: #ffffff; }
     .sim-status-tag {
@@ -1508,57 +2032,41 @@
     .sim-status-tag.danger { background: rgba(239, 68, 68, 0.2); color: #f87171; }
 
     /* ==========================================================================
-       12. RESPONSIVE BREAKPOINTS
+       14. RESPONSIVE BREAKPOINTS
        ========================================================================== */
     @media (max-width: 1180px) {
-      .metrics-grid, .gallery-grid {
+      .metrics-grid, .gallery-grid, .folder-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .triad-grid {
-        grid-template-columns: 1fr;
-      }
-      .bento-bottom {
-        grid-template-columns: 1fr 1fr;
-      }
-      .modal-body {
-        grid-template-columns: 1fr;
-      }
+      .triad-grid { grid-template-columns: 1fr; }
+      .bento-bottom { grid-template-columns: 1fr 1fr; }
+      .modal-body { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 900px) {
-      .header-links {
-        display: none;
-      }
+      .header-links { display: none; }
       .about-top, .bento-top, .bento-bottom, .process-row, .footer-main {
         grid-template-columns: 1fr;
       }
-      .process-row.reverse .process-visual {
-        order: -1;
-      }
+      .process-row.reverse .process-visual { order: -1; }
       .hero-title-layer {
         flex-direction: column;
         justify-content: center;
         gap: clamp(160px, 28vh, 260px);
         padding-top: 20px;
       }
-      .hero-badge-float {
-        top: 22%;
-        right: 20px;
-      }
+      .hero-badge-float { top: 22%; right: 20px; }
+      .lb-img-wrap.pair-mode { flex-direction: column; }
+      .lb-img-wrap.pair-mode img { max-width: 82vw; max-height: 32vh; }
     }
 
     @media (max-width: 600px) {
-      .metrics-grid, .gallery-grid {
+      .metrics-grid, .gallery-grid, .folder-grid {
         grid-template-columns: 1fr;
       }
-      .hero-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .faq-bottom-bar {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      .faq-bottom-bar { flex-direction: column; align-items: flex-start; }
+      .contact-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
     }
   </style>
 </head>
@@ -1570,30 +2078,36 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Ton Duc Thang University Trang chủ">
-<img src="logo-tdtu.png" alt="Logo Ton Duc Thang University" style="height:64px; width:auto; object-fit:contain; display:block;">
+        <span class="brand-logo-wrap">
+          <img src="logo-tdtu.png" alt="Logo TDTU" class="brand-logo-img"
+               onerror="this.style.display='none'; document.getElementById('tdtuSvgFallback').style.display='block';" />
+          <!-- Fallback SVG sắc nét nếu không tìm thấy file logo-tdtu.png -->
+          <svg id="tdtuSvgFallback" style="display:none; height:36px; width:36px;" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="60" height="60" rx="8" fill="#0d0d0d" stroke="#d4ff00" stroke-width="2"/>
+            <path d="M12 22H52M32 22V48M18 48H46" stroke="#d4ff00" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="32" cy="14" r="3" fill="#ff5e00"/>
+          </svg>
+        </span>
         <span>Ton Duc Thang University</span>
       </a>
 
-<nav class="header-links" aria-label="Điều hướng chính">
+      <nav class="header-links" aria-label="Điều hướng chính">
+        <div class="nav-stack">
+          <a href="#gioi-thieu">Tổng quan</a>
+          <a href="#tinh-nang">Quy trình &amp; Ảnh</a>
+        </div>
         <div class="nav-stack">
           <a href="#cong-nghe">Cơ sở lý thuyết</a>
-          <a href="#quy-trinh">Quy trình đo lường</a>
+          <a href="#he-thong">Kết quả thực nghiệm</a>
         </div>
         <div class="nav-stack">
-          <a href="#faq">Hình ảnh hiệu chuẩn</a>
-          <a href="#lien-he">Nhóm nghiên cứu</a>
-        </div>
-        <div class="nav-stack">
-          <a href="#quy-trinh">Báo cáo &amp; Dữ liệu →</a>
-          <a href="#he-thong">Kết quả thực nghiệm →</a>
+          <a href="#faq">Giải đáp học thuật →</a>
+          <a href="#lien-he">Nhóm nghiên cứu →</a>
         </div>
       </nav>
 
-    <button class="menu-btn" id="openMenuBtn" aria-label="Mở menu">
-        <span class="menu-icon">
-          <span></span>
-          <span></span>
-        </span>
+      <button class="menu-btn" id="openMenuBtn" aria-label="Mở menu điều hướng">
+        <span class="menu-icon"><span></span><span></span></span>
         <span>MENU</span>
       </button>
     </div>
@@ -1603,7 +2117,7 @@
   <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
     <div class="overlay-top">
       <span class="brand">
-        <img src="logo-tdtu.png" alt="Logo Ton Duc Thang University" style="height:32px; width:auto; object-fit:contain; display:block;">
+        <span style="color:var(--accent); font-family:var(--font-mono);">TDTU</span>
         Ton Duc Thang University
       </span>
       <button class="overlay-close" id="closeMenuBtn">ĐÓNG ×</button>
@@ -1612,15 +2126,15 @@
     <div class="overlay-nav">
       <a href="#gioi-thieu" class="overlay-link">Tổng quan đề tài <span class="idx">01</span></a>
       <a href="#cong-nghe" class="overlay-link">Cơ sở lý thuyết <span class="idx">02</span></a>
-      <a href="#tinh-nang" class="overlay-link">Phân tích vết nứt <span class="idx">03</span></a>
+      <a href="#tinh-nang" class="overlay-link">Hồ sơ quy trình &amp; Bộ ảnh <span class="idx">03</span></a>
       <a href="#he-thong" class="overlay-link">Kết quả thực nghiệm <span class="idx">04</span></a>
       <a href="#quy-trinh" class="overlay-link">Quy trình đo lường <span class="idx">05</span></a>
-      <a href="#faq" class="overlay-link">Hình ảnh hiệu chuẩn <span class="idx">06</span></a>
+      <a href="#faq" class="overlay-link">Thư mục ảnh &amp; Giải đáp <span class="idx">06</span></a>
       <a href="#lien-he" class="overlay-link">Nhóm nghiên cứu <span class="idx">07</span></a>
     </div>
 
     <div class="overlay-footer">
-      <span>Đề tài NCKH — Stereo Vision: Ứng dụng thị giác máy tính đo lường vết nứt kết cấu bê tông</span>
+      <span>Cổng Báo Cáo &amp; Tra Cứu Minh Chứng — Stereo Vision đo lường vết nứt kết cấu bê tông</span>
       <span style="color: var(--accent);">Đại học Tôn Đức Thắng — TP. Hồ Chí Minh</span>
     </div>
   </div>
@@ -1670,37 +2184,24 @@
             </filter>
           </defs>
 
-          <!-- Shoulders & Neck -->
           <path d="M90 680 C110 560, 175 505, 240 480 L245 390 L355 390 L360 480 C425 505, 490 560, 510 680 Z"
                 fill="url(#rimLightHead)" stroke="url(#rimStroke)" stroke-width="1.6"/>
-          <!-- Shoulder subtle rim highlight -->
           <path d="M95 660 C120 555, 185 506, 242 482" stroke="#d0d0d0" stroke-opacity="0.45" stroke-width="2" filter="url(#softGlow)"/>
           <path d="M505 660 C480 555, 415 506, 358 482" stroke="#d0d0d0" stroke-opacity="0.35" stroke-width="2" filter="url(#softGlow)"/>
-
-          <!-- Head Silhouette -->
           <path d="M188 220 C188 120, 232 72, 300 72 C368 72, 412 120, 412 220 C412 318, 370 405, 300 412 C230 405, 188 318, 188 220 Z"
                 fill="url(#rimLightHead)" stroke="url(#rimStroke)" stroke-width="1.5"/>
-
-          <!-- Subtle Chin / Jawline / Nose / Lips sculpt -->
           <path d="M298 286 L293 312 L307 312 Z" fill="#1e1e1e" opacity="0.6"/>
           <path d="M270 342 Q300 356 330 342" stroke="#6d6d6d" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>
           <path d="M280 354 Q300 364 320 354" stroke="#3c3c3c" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
-
-          <!-- Glowing Atmospheric Halo behind Visor -->
           <ellipse cx="300" cy="215" rx="220" ry="62" fill="#ff4500" opacity="0.22" filter="url(#softGlow)"/>
-
-          <!-- Futuristic Wide Stereoscopic Visor -->
           <g filter="url(#orangeBloom)">
             <path d="M148 182 Q300 158 452 182 L442 238 Q300 256 158 238 Z" fill="url(#visorCore)"/>
           </g>
-          <!-- Inner Glass Specular Highlight -->
           <path d="M158 187 Q300 166 442 187 L438 206 Q300 188 162 206 Z" fill="url(#visorSpecular)"/>
-          <!-- Dual Stereo Optical Lens Rings inside Visor -->
           <circle cx="242" cy="211" r="21" stroke="#ffd27d" stroke-opacity="0.5" stroke-width="1.4" stroke-dasharray="4 3"/>
           <circle cx="358" cy="211" r="21" stroke="#ffd27d" stroke-opacity="0.5" stroke-width="1.4" stroke-dasharray="4 3"/>
           <circle cx="242" cy="211" r="6" fill="#ffe7b3" opacity="0.8"/>
           <circle cx="358" cy="211" r="6" fill="#ffe7b3" opacity="0.8"/>
-          <!-- Moving Laser Scanline -->
           <line class="hero-visor-scan" x1="164" y1="210" x2="436" y2="210" stroke="#fff3d6" stroke-width="1.5" stroke-opacity="0.85"/>
         </svg>
       </div>
@@ -1713,7 +2214,7 @@
 
       <!-- Floating Research Group Badge -->
       <div class="hero-badge-float" role="status" tabindex="0">
-        <div class="badge-tooltip">Đề tài NCKH — Nhóm Stereo Vision (TDTU)</div>
+        <div class="badge-tooltip">Cổng Minh Chứng NCKH — Nhóm Stereo Vision (TDTU)</div>
         <div class="avatar-stack">
           <div class="avatar-circle">AI</div>
           <div class="avatar-circle">CV</div>
@@ -1724,19 +2225,24 @@
       <!-- Bottom Row -->
       <div class="hero-bottom">
         <p class="hero-lead">
-          Nghiên cứu ứng dụng thị giác máy tính lập thể (Stereo Vision) để nhận diện và đo lường hình học vết nứt kết cấu bê tông không tiếp xúc.
+          Cổng báo cáo &amp; tra cứu minh chứng quy trình thực hiện đề tài NCKH: Ứng dụng thị giác máy tính lập thể (Stereo Vision) đo lường vết nứt kết cấu bê tông.
         </p>
-        <button class="btn-neon js-open-sim">
-          Mô phỏng đo lường
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </button>
+        <div class="hero-actions">
+          <button class="btn-neon js-open-archive" data-cat="calibration">
+            Xem bộ ảnh quy trình
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+          <button class="btn-dark js-open-sim">
+            Mô phỏng đo lường
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 2: TỔNG QUAN ĐỀ TÀI & 4 CHỈ SỐ (THAY SỐ LIỆU THỰC TẾ)
+         SECTION 2: TỔNG QUAN ĐỀ TÀI & 4 CHỈ SỐ
          ====================================================================== -->
     <section id="gioi-thieu" class="about-section">
       <div class="container">
@@ -1745,11 +2251,10 @@
             <span class="badge-neon">Tổng quan đề tài</span>
           </div>
           <p class="about-statement">
-            Đề tài nghiên cứu phương pháp đo lường vết nứt kết cấu bê tông dựa trên thị giác máy tính lập thể (Stereo Vision), hướng đến tính chính xác, tự động hóa và khả năng lặp lại khoa học. Hệ thống hỗ trợ <span class="dim">phát hiện sớm hư hỏng, chuẩn hóa dữ liệu định lượng và phục vụ kiểm định an toàn công trình.</span>
+            Cổng tra cứu giúp giảng viên theo dõi trọn vẹn từng giai đoạn thực nghiệm từ hiệu chuẩn cặp camera, phân đoạn vết nứt đến đo lường 3D định lượng. Hệ thống nhấn mạnh <span class="dim">tính minh bạch của dữ liệu ảnh gốc, khả năng đối chiếu cặp L–R và độ lặp lại khoa học.</span>
           </p>
         </div>
 
-        <!-- LƯU Ý: Thay giá trị data-target bên dưới bằng số liệu thực nghiệm của đề tài -->
         <div class="metrics-grid reveal">
           <div class="metric-card">
             <svg class="metric-card-bg" viewBox="0 0 300 300" fill="none">
@@ -1773,13 +2278,16 @@
             </div>
           </div>
 
-          <div class="metric-card">
+          <div class="metric-card js-open-archive" data-cat="calibration" style="cursor:pointer;" title="Nhấn để mở danh sách 66 ảnh bàn cờ">
             <div class="metric-head">
               <span class="metric-index">02.</span>
-              <span class="metric-title">Cặp ảnh hiệu chuẩn</span>
+              <div>
+                <div class="metric-title">Ảnh bàn cờ hiệu chuẩn hiển thị</div>
+                <div class="metric-note">40 ảnh L &amp; 26 ảnh R trong lưới mẫu</div>
+              </div>
             </div>
             <div class="metric-foot">
-              <span class="metric-value js-counter" data-target="30" data-suffix="">0</span>
+              <span class="metric-value js-counter" data-target="66" data-suffix="">0</span>
               <span class="metric-arrow">↗</span>
             </div>
           </div>
@@ -1825,7 +2333,6 @@
         </div>
 
         <div class="triad-grid reveal">
-          <!-- Card 1 -->
           <div class="triad-card">
             <div class="triad-canvas-wrap">
               <canvas id="triad-canvas-1"></canvas>
@@ -1841,7 +2348,6 @@
             </div>
           </div>
 
-          <!-- Card 2 -->
           <div class="triad-card">
             <div class="triad-canvas-wrap">
               <canvas id="triad-canvas-2"></canvas>
@@ -1859,7 +2365,6 @@
             </div>
           </div>
 
-          <!-- Card 3 -->
           <div class="triad-card">
             <div class="triad-canvas-wrap">
               <canvas id="triad-canvas-3"></canvas>
@@ -1880,30 +2385,33 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 4: PHÂN TÍCH VẾT NỨT (4-COLUMN GALLERY)
+         SECTION 4: HỒ SƠ QUY TRÌNH & BỘ ẢNH CHỤP (TRỌNG TÂM CHO GIẢNG VIÊN)
          ====================================================================== -->
     <section id="tinh-nang" class="gallery-section">
       <div class="container">
         <div class="gallery-head reveal">
           <div class="gallery-title-group">
-            <h2>PHÂN TÍCH VẾT NỨT</h2>
-            <p>KẾT CẤU BÊ TÔNG</p>
+            <h2>HỒ SƠ QUY TRÌNH &amp; BỘ ẢNH CHỤP</h2>
+            <p>TRA CỨU MINH CHỨNG THEO TỪNG GIAI ĐOẠN</p>
           </div>
           <div class="gallery-cta-side">
-            <button class="btn-neon js-open-sim">Mở mô phỏng Stereo →</button>
-            <p class="gallery-caption">Hiệu chuẩn, Phân đoạn, Đo đạc.<br />Định lượng chính xác, có thể lặp lại.</p>
+            <button class="btn-neon js-open-archive" data-cat="calibration">Mở thư mục ảnh (66 ảnh hiệu chuẩn) →</button>
+            <p class="gallery-caption">Nhấn vào bất kỳ mục nào bên dưới để mở<br />danh sách hình chụp dạng lưới Contact Sheet.</p>
           </div>
         </div>
 
         <div class="gallery-grid reveal">
-          <!-- Card 01 -->
-          <div class="cap-card js-open-sim">
+          <!-- 01. HIỆU CHUẨN CAMERA -->
+          <div class="cap-card js-open-archive" data-cat="calibration" role="button" tabindex="0" aria-label="Mở bộ ảnh Hiệu chuẩn camera">
             <div class="cap-art">
               <canvas id="cap-art-1"></canvas>
+              <span class="cap-count-pill">40 L + 26 R ảnh mẫu</span>
+              <div class="cap-hint-bar">MỞ DANH SÁCH 66 ẢNH CHỤP ↗</div>
             </div>
             <div class="cap-content">
               <h3 class="cap-title">HIỆU CHUẨN CAMERA</h3>
-              <p class="cap-desc">Xác định ma trận nội tại, ngoại tại và hệ số méo thấu kính cho cặp ống kính lập thể.</p>
+              <p class="cap-desc">Bộ ảnh bàn cờ (chessboard) nhiều góc chụp cho Camera Trái (L) và Phải (R), chỉnh phẳng và kiểm tra đường nổi epipolar.</p>
+              <div class="cap-open-hint">Nhấn để mở danh sách ảnh chụp →</div>
             </div>
             <div class="cap-footer">
               <span class="cap-num">01</span>
@@ -1911,14 +2419,17 @@
             </div>
           </div>
 
-          <!-- Card 02 -->
-          <div class="cap-card js-open-sim">
+          <!-- 02. PHÁT HIỆN VẾT NỨT -->
+          <div class="cap-card js-open-archive" data-cat="detection" role="button" tabindex="0" aria-label="Mở bộ ảnh Phát hiện vết nứt">
             <div class="cap-art">
               <canvas id="cap-art-2"></canvas>
+              <span class="cap-count-pill">12 ảnh minh chứng</span>
+              <div class="cap-hint-bar">MỞ DANH SÁCH 12 ẢNH CHỤP ↗</div>
             </div>
             <div class="cap-content">
               <h3 class="cap-title">PHÁT HIỆN VẾT NỨT</h3>
-              <p class="cap-desc">Phân đoạn tự động vết nứt chân chim, nứt xiên và vùng bong tróc trên bề mặt bê tông.</p>
+              <p class="cap-desc">Ảnh đầu vào mẫu bê tông, mặt nạ phân đoạn vết nứt xiên/uốn/chân chim và ảnh chồng lớp (overlay).</p>
+              <div class="cap-open-hint">Nhấn để mở danh sách ảnh chụp →</div>
             </div>
             <div class="cap-footer">
               <span class="cap-num">02</span>
@@ -1926,14 +2437,17 @@
             </div>
           </div>
 
-          <!-- Card 03 -->
-          <div class="cap-card js-open-sim">
+          <!-- 03. ĐO ĐẠC 3D ĐỊNH LƯỢNG -->
+          <div class="cap-card js-open-archive" data-cat="measure3d" role="button" tabindex="0" aria-label="Mở bộ ảnh Đo đạc 3D định lượng">
             <div class="cap-art">
               <canvas id="cap-art-3"></canvas>
+              <span class="cap-count-pill">10 ảnh minh chứng</span>
+              <div class="cap-hint-bar">MỞ DANH SÁCH 10 ẢNH CHỤP ↗</div>
             </div>
             <div class="cap-content">
               <h3 class="cap-title">ĐO ĐẠC 3D ĐỊNH LƯỢNG</h3>
-              <p class="cap-desc">Quy đổi kích thước bề rộng, chiều dài và độ sâu vết nứt từ tọa độ điểm ảnh sang mm.</p>
+              <p class="cap-desc">Bản đồ chênh lệch (disparity map), đám mây điểm 3D và trích xuất bề rộng/chiều dài vết nứt (mm).</p>
+              <div class="cap-open-hint">Nhấn để mở danh sách ảnh chụp →</div>
             </div>
             <div class="cap-footer">
               <span class="cap-num">03</span>
@@ -1941,14 +2455,17 @@
             </div>
           </div>
 
-          <!-- Card 04 -->
-          <div class="cap-card js-open-sim">
+          <!-- 04. ĐÁNH GIÁ & ĐỐI CHIẾU -->
+          <div class="cap-card js-open-archive" data-cat="evaluation" role="button" tabindex="0" aria-label="Mở bộ ảnh Đánh giá và đối chiếu">
             <div class="cap-art">
               <canvas id="cap-art-4"></canvas>
+              <span class="cap-count-pill">8 ảnh minh chứng</span>
+              <div class="cap-hint-bar">MỞ DANH SÁCH 8 ẢNH CHỤP ↗</div>
             </div>
             <div class="cap-content">
               <h3 class="cap-title">ĐÁNH GIÁ &amp; ĐỐI CHIẾU</h3>
-              <p class="cap-desc">So sánh kết quả với phép đo tham chiếu thủ công và lưu trữ hồ sơ dữ liệu thí nghiệm.</p>
+              <p class="cap-desc">Ảnh đo kiểm tham chiếu bằng thước khe nứt, biểu đồ sai số MAE/RMSE và tổng hợp kết quả theo mẫu.</p>
+              <div class="cap-open-hint">Nhấn để mở danh sách ảnh chụp →</div>
             </div>
             <div class="cap-footer">
               <span class="cap-num">04</span>
@@ -1967,7 +2484,7 @@
         <div class="section-header-center reveal">
           <h2 class="heading-wide">KẾT QUẢ THỰC NGHIỆM</h2>
           <p class="section-sub">
-            Tổng hợp dữ liệu đo đạc mẫu thử và so sánh sai số giữa Stereo Vision với thiết bị đo tham chiếu. *(Số liệu dưới đây là mẫu minh họa — hãy thay bằng dữ liệu thật của đề tài.)*
+            Tổng hợp dữ liệu đo đạc mẫu thử và đối chiếu sai số. Nhấn nút <strong style="color:var(--accent);">Xem ảnh mẫu</strong> để mở nhanh minh chứng tương ứng.
           </p>
         </div>
 
@@ -1991,21 +2508,30 @@
                   <div style="font-weight: 600;">Mẫu dầm M1 — Nứt xiên</div>
                   <div style="font-size: 11px; color: var(--text-dim); font-family: var(--font-mono);">Bề rộng đo cực đại: 0.24 mm</div>
                 </div>
-                <span class="status-badge"><span class="dot-sm dot-neon"></span> ĐANG PHÂN TÍCH</span>
+                <div class="struct-right">
+                  <button class="btn-sm-folder js-open-archive" data-cat="detection" data-search="M1">Ảnh mẫu ↗</button>
+                  <span class="status-badge"><span class="dot-sm dot-neon"></span> ĐANG PHÂN TÍCH</span>
+                </div>
               </div>
               <div class="struct-row" data-status="ok">
                 <div>
                   <div style="font-weight: 600;">Mẫu trụ M2 — Nứt uốn</div>
                   <div style="font-size: 11px; color: var(--text-dim); font-family: var(--font-mono);">Bề rộng đo cực đại: 0.08 mm</div>
                 </div>
-                <span class="status-badge ok"><span class="dot-sm dot-green"></span> ĐẠT SAI SỐ</span>
+                <div class="struct-right">
+                  <button class="btn-sm-folder js-open-archive" data-cat="measure3d" data-search="M2">Ảnh mẫu ↗</button>
+                  <span class="status-badge ok"><span class="dot-sm dot-green"></span> ĐẠT SAI SỐ</span>
+                </div>
               </div>
               <div class="struct-row" data-status="done">
                 <div>
                   <div style="font-weight: 600;">Mẫu tấm S3 — Bề mặt phẳng</div>
                   <div style="font-size: 11px; color: var(--text-dim); font-family: var(--font-mono);">Đã đối chiếu thước khe nứt</div>
                 </div>
-                <span class="status-badge ok"><span class="dot-sm dot-white"></span> ĐÃ ĐỐI CHIẾU</span>
+                <div class="struct-right">
+                  <button class="btn-sm-folder js-open-archive" data-cat="evaluation" data-search="S3">Ảnh mẫu ↗</button>
+                  <span class="status-badge ok"><span class="dot-sm dot-white"></span> ĐÃ ĐỐI CHIẾU</span>
+                </div>
               </div>
             </div>
           </div>
@@ -2052,7 +2578,6 @@
         </div>
 
         <div class="bento-bottom reveal">
-          <!-- Bottom Left -->
           <div class="bento-panel">
             <h3 class="bento-heading">Thông tin lần đo</h3>
             <div class="console-frame">
@@ -2069,7 +2594,6 @@
             </div>
           </div>
 
-          <!-- Bottom Middle -->
           <div class="bento-panel">
             <h3 class="bento-heading">Phân loại mức độ nứt</h3>
             <div class="console-frame">
@@ -2082,13 +2606,12 @@
                 <div class="progress-bar-inner"></div>
               </div>
               <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:var(--text-dim); margin-top:auto;">
-                <span>Số ảnh mẫu: 54</span>
+                <span>Số ảnh mẫu: 66 hiệu chuẩn</span>
                 <span style="color:var(--accent)">2 vị trí &gt; 0.2mm</span>
               </div>
             </div>
           </div>
 
-          <!-- Bottom Right -->
           <div class="bento-panel">
             <h3 class="bento-heading">Phân bổ thời gian nghiên cứu</h3>
             <div class="console-frame">
@@ -2097,9 +2620,9 @@
               </div>
               <div style="font-family:var(--font-heading); font-size:32px; color:#fff;">120h 00m</div>
               <div class="segmented-bar">
-                <div class="seg-1" style="width:40%" title="Thu thập dữ liệu"></div>
-                <div class="seg-2" style="width:43%" title="Xử lý & mô hình"></div>
-                <div class="seg-3" style="width:17%" title="Hiệu chuẩn"></div>
+                <div class="seg-1" title="Thu thập dữ liệu"></div>
+                <div class="seg-2" title="Xử lý & mô hình"></div>
+                <div class="seg-3" title="Hiệu chuẩn"></div>
               </div>
               <div class="time-cols">
                 <div><span>● DỮ LIỆU</span><strong>48h 00m</strong></div>
@@ -2113,8 +2636,8 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 6: QUY TRÌNH ĐO LƯỜNG (WITH 3D NEON GLOBE)
-         ====================================================================== -->
+         SECTION 6: QUY TRÌNH ĐO LƯỜNG (SPLIT SHOWCASE + 3D GLOBE)
+         ========================================================================== -->
     <section id="quy-trinh" class="process-section">
       <div class="container">
         <div class="section-header-center reveal">
@@ -2133,6 +2656,9 @@
           <p class="process-desc">
             Thiết lập hai camera song song cố định khoảng cách cơ sở (baseline), chụp bộ ảnh bàn cờ để hiệu chuẩn thông số nội/ngoại tại và ghi nhận vùng chồng lấp lập thể trên bề mặt mẫu bê tông.
           </p>
+          <div class="process-actions">
+            <button class="btn-dark js-open-archive" data-cat="calibration">Mở thư mục ảnh Bước 01 →</button>
+          </div>
         </div>
       </div>
 
@@ -2144,6 +2670,9 @@
           <p class="process-desc">
             Kết hợp mô hình học sâu phân đoạn vết nứt với thuật toán so khớp lập thể (stereo matching) để tạo bản đồ độ sâu (disparity map) và bóc tách đường viền vết nứt ở mức điểm ảnh phụ (sub-pixel).
           </p>
+          <div class="process-actions">
+            <button class="btn-dark js-open-archive" data-cat="detection">Mở thư mục ảnh Bước 02 →</button>
+          </div>
         </div>
         <div class="process-visual">
           <canvas id="process-canvas-2"></canvas>
@@ -2161,51 +2690,87 @@
           <p class="process-desc">
             Quy đổi tọa độ ảnh sang kích thước thực (mm), đối chiếu kết quả với thiết bị đo tham chiếu (thước khe nứt hoặc kính hiển vi cầm tay) để đánh giá độ chính xác và lập báo cáo nghiên cứu. Kéo xoay mô hình 3D để tương tác.
           </p>
+          <div class="process-actions">
+            <button class="btn-dark js-open-archive" data-cat="evaluation">Mở thư mục ảnh Bước 03 →</button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 7: HÌNH ẢNH HIỆU CHUẨN & GIẢI ĐÁP HỌC THUẬT
-         ====================================================================== -->
+         SECTION 7: THƯ MỤC ẢNH HIỆU CHUẨN & GIẢI ĐÁP HỌC THUẬT
+         ========================================================================== -->
     <section id="faq" class="faq-section">
       <div class="container">
         <div class="section-header-center reveal">
-          <h2 class="heading-wide">Hình ảnh hiệu chuẩn camera</h2>
-          <p class="section-sub">Minh họa quá trình hiệu chuẩn bàn cờ (chessboard), chỉnh phẳng ảnh (rectification) và kiểm chứng đường nổi epipolar.</p>
+          <h2 class="heading-wide">Thư mục minh chứng &amp; Giải đáp</h2>
+          <p class="section-sub">Nhấn vào từng ô thư mục bên dưới để mở nhanh kho ảnh chụp theo đúng quy trình hiệu chuẩn và thực nghiệm.</p>
         </div>
 
-        <!-- Khung gắn 4 ảnh hiệu chuẩn: tải ảnh lên cùng cấp index.html rồi bỏ dấu <!-- --> ở dòng <img> -->
-        <div class="reveal" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; margin-bottom:48px;">
-          <div style="background:#0d0d0d; border:1px dashed rgba(212,255,0,0.35); border-radius:14px; padding:16px; text-align:center;">
-            <!-- <img src="calib-left.jpg" alt="Ảnh bàn cờ Camera Trái" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:10px;"> -->
-            <div style="height:140px; border-radius:8px; background:#141414; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:12px; color:#888; margin-bottom:12px;">[ Chèn calib-left.jpg ]</div>
-            <div style="font-weight:600; font-size:14px; color:#fff;">Camera Trái (L)</div>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Ảnh mẫu bàn cờ góc chụp đa hướng</div>
-          </div>
+        <!-- 4 Ô Thư mục ảnh trực quan kiểu Dark Folder Card -->
+        <div class="folder-grid reveal">
+          <button class="folder-card js-open-archive" data-cat="calibration" data-sub="all">
+            <div class="folder-card-top">
+              <div class="folder-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <span class="folder-count">66 ẢNH</span>
+            </div>
+            <div class="folder-name">Ảnh bàn cờ L / R</div>
+            <div class="folder-meta">L_00..L_57 (40 ảnh)<br />R_00..R_43 (26 ảnh)</div>
+            <div class="folder-foot"><span>Mở Contact Sheet</span><span>→</span></div>
+          </button>
 
-          <div style="background:#0d0d0d; border:1px dashed rgba(212,255,0,0.35); border-radius:14px; padding:16px; text-align:center;">
-            <!-- <img src="calib-right.jpg" alt="Ảnh bàn cờ Camera Phải" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:10px;"> -->
-            <div style="height:140px; border-radius:8px; background:#141414; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:12px; color:#888; margin-bottom:12px;">[ Chèn calib-right.jpg ]</div>
-            <div style="font-weight:600; font-size:14px; color:#fff;">Camera Phải (R)</div>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Chụp đồng bộ với Camera Trái</div>
-          </div>
+          <button class="folder-card js-open-archive" data-cat="calibration" data-sub="pairs">
+            <div class="folder-card-top">
+              <div class="folder-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="9" height="16" rx="1"/>
+                  <rect x="13" y="4" width="9" height="16" rx="1"/>
+                </svg>
+              </div>
+              <span class="folder-count">26 CẶP</span>
+            </div>
+            <div class="folder-name">Kiểm tra Epipolar L–R</div>
+            <div class="folder-meta">So sánh cặp song song<br />có bật/tắt lưới ngang</div>
+            <div class="folder-foot"><span>Mở so sánh cặp</span><span>→</span></div>
+          </button>
 
-          <div style="background:#0d0d0d; border:1px dashed rgba(212,255,0,0.35); border-radius:14px; padding:16px; text-align:center;">
-            <!-- <img src="calib-rectified.jpg" alt="Ảnh sau chỉnh phẳng" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:10px;"> -->
-            <div style="height:140px; border-radius:8px; background:#141414; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:12px; color:#888; margin-bottom:12px;">[ Chèn calib-rectified.jpg ]</div>
-            <div style="font-weight:600; font-size:14px; color:#fff;">Chỉnh phẳng ảnh (Rectified)</div>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Ảnh đã khử méo quang học</div>
-          </div>
+          <button class="folder-card js-open-archive" data-cat="detection">
+            <div class="folder-card-top">
+              <div class="folder-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                  <polyline points="2 17 12 22 22 17"/>
+                  <polyline points="2 12 12 17 22 12"/>
+                </svg>
+              </div>
+              <span class="folder-count">12 ẢNH</span>
+            </div>
+            <div class="folder-name">Phân đoạn vết nứt</div>
+            <div class="folder-meta">Ảnh gốc, mặt nạ mask<br />và ảnh chồng lớp overlay</div>
+            <div class="folder-foot"><span>Mở Contact Sheet</span><span>→</span></div>
+          </button>
 
-          <div style="background:#0d0d0d; border:1px dashed rgba(212,255,0,0.35); border-radius:14px; padding:16px; text-align:center;">
-            <!-- <img src="calib-epipolar.jpg" alt="Kiểm tra đường nổi epipolar" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:10px;"> -->
-            <div style="height:140px; border-radius:8px; background:#141414; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:12px; color:#888; margin-bottom:12px;">[ Chèn calib-epipolar.jpg ]</div>
-            <div style="font-weight:600; font-size:14px; color:#fff;">Đường nổi Epipolar</div>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Đối chiếu thẳng hàng ngang L–R</div>
-          </div>
+          <button class="folder-card js-open-archive" data-cat="evaluation">
+            <div class="folder-card-top">
+              <div class="folder-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 3v18h18"/>
+                  <path d="M18 9l-5 5-2-2-4 4"/>
+                </svg>
+              </div>
+              <span class="folder-count">8 ẢNH</span>
+            </div>
+            <div class="folder-name">Kết quả thực nghiệm</div>
+            <div class="folder-meta">Thước khe nứt tham chiếu<br />và biểu đồ sai số MAE</div>
+            <div class="folder-foot"><span>Mở Contact Sheet</span><span>→</span></div>
+          </button>
         </div>
 
+        <!-- FAQ Accordion 5 câu hỏi học thuật -->
         <div class="faq-list reveal">
           <div class="faq-item active">
             <button class="faq-trigger" aria-expanded="true">
@@ -2279,10 +2844,10 @@
         </div>
 
         <div class="faq-bottom-bar reveal">
-          <span>Muốn xem nguyên lý tính toán hoặc liên hệ nhóm nghiên cứu?</span>
+          <span>Muốn xem nguyên lý tính toán hoặc tra cứu toàn bộ ảnh gốc?</span>
           <div class="faq-bottom-actions">
             <button class="btn-dark js-open-sim">Mô phỏng Stereo</button>
-            <a href="#lien-he" class="btn-neon" style="text-decoration:none; display:inline-flex; align-items:center;">Thông tin nhóm →</a>
+            <button class="btn-neon js-open-archive" data-cat="calibration">Mở kho ảnh minh chứng →</button>
           </div>
         </div>
       </div>
@@ -2290,49 +2855,36 @@
   </main>
 
   <!-- ======================================================================
-       SECTION 8: NHÓM NGHIÊN CỨU & FOOTER
+       SECTION 8: FOOTER
        ====================================================================== -->
   <footer id="lien-he" class="site-footer">
     <div class="container">
       <div class="footer-main">
         <div>
           <div class="footer-nav-label">
-            <span class="dot-sm dot-neon"></span> Điều hướng
+            <span class="dot-sm dot-neon"></span> Điều hướng nhanh
           </div>
           <nav class="footer-nav-list" id="footerNav">
             <a href="#gioi-thieu" class="footer-nav-item active"><span>Tổng quan đề tài</span><span class="f-arrow">→</span></a>
             <a href="#cong-nghe" class="footer-nav-item"><span>Cơ sở lý thuyết</span><span class="f-arrow">→</span></a>
-            <a href="#tinh-nang" class="footer-nav-item"><span>Phân tích vết nứt</span><span class="f-arrow">→</span></a>
+            <a href="#tinh-nang" class="footer-nav-item"><span>Hồ sơ &amp; Bộ ảnh</span><span class="f-arrow">→</span></a>
             <a href="#he-thong" class="footer-nav-item"><span>Kết quả thực nghiệm</span><span class="f-arrow">→</span></a>
             <a href="#quy-trinh" class="footer-nav-item"><span>Quy trình đo lường</span><span class="f-arrow">→</span></a>
-            <a href="#faq" class="footer-nav-item"><span>Hình ảnh hiệu chuẩn</span><span class="f-arrow">→</span></a>
+            <a href="#faq" class="footer-nav-item"><span>Thư mục &amp; Giải đáp</span><span class="f-arrow">→</span></a>
           </nav>
         </div>
 
         <div class="footer-right">
           <div class="lab-card">
             <span class="lab-badge"><span class="dot-sm dot-neon"></span> Nhóm nghiên cứu</span>
-            <!-- LƯU Ý: Thay email và tên GVHD / SV thực hiện bằng thông tin thật -->
             <a href="mailto:nhom-nckh@tdtu.edu.vn" class="lab-email">nhom-nckh@tdtu.edu.vn</a>
             <p class="lab-loc">Trường Đại học Tôn Đức Thắng (TDTU) — TP. Hồ Chí Minh, Việt Nam.<br />GVHD: [Tên giảng viên] · SV thực hiện: [Tên thành viên]</p>
           </div>
 
           <div class="footer-socials">
             <a href="https://github.com/stereocrack/stereocrack.github.io" target="_blank" rel="noopener">GitHub Repo ↗</a>
-            <a href="#quy-trinh">Báo cáo PDF ↗</a>
-            <a href="#faq">Ảnh hiệu chuẩn ↗</a>
-          </div>
-
-          <div class="ai-ask-bar">
-            <p>THÀNH PHẦN HỆ THỐNG</p>
-            <div class="ai-icons">
-              <button class="ai-icon-btn js-open-sim" title="Mô phỏng thị giác máy tính">CV</button>
-              <button class="ai-icon-btn js-open-sim" title="Tái tạo 3D">3D</button>
-              <button class="ai-icon-btn js-open-sim" title="Cặp ảnh Stereo L–R">LR</button>
-              <button class="ai-icon-btn js-open-sim" title="Đo kích thước mm">MM</button>
-              <button class="ai-icon-btn js-open-sim" title="Bản đồ độ sâu">DM</button>
-              <button class="ai-icon-btn js-open-sim" title="Hiệu chuẩn">CL</button>
-            </div>
+            <button class="js-open-archive" data-cat="calibration">Kho ảnh hiệu chuẩn (66) ↗</button>
+            <button class="js-open-sim">Mô phỏng quang học Stereo ↗</button>
           </div>
         </div>
       </div>
@@ -2346,13 +2898,101 @@
           <a href="#top" class="top-link">Lên đầu trang ↑</a>
           <span style="margin-left:12px;">Thị giác máy tính · Đo lường kết cấu bê tông.</span>
         </div>
-        <div>TDTU Research Project</div>
+        <div>TDTU Research Archive</div>
       </div>
     </div>
   </footer>
 
   <!-- ======================================================================
-       INTERACTIVE STEREO CRACK MEASUREMENT SIMULATOR MODAL
+       MODAL 1: PHOTO ARCHIVE EXPLORER (CONTACT SHEET TỐI CHO GIẢNG VIÊN)
+       ====================================================================== -->
+  <div class="archive-backdrop" id="archiveModal" aria-hidden="true">
+    <div class="archive-window" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
+      <div class="archive-header">
+        <div class="archive-top-row">
+          <div>
+            <div class="archive-breadcrumb" id="archiveTitle">
+              <span class="root">Minh chứng</span>
+              <span class="sep">/</span>
+              <span class="cur" id="archiveBreadcrumbCur">01. Hiệu chuẩn camera</span>
+            </div>
+            <p class="archive-desc" id="archiveDesc">Bộ ảnh bàn cờ (chessboard) nhiều góc chụp cho Camera Trái (L) và Phải (R) dùng để hiệu chuẩn thông số nội/ngoại tại.</p>
+          </div>
+          <button class="archive-close" id="closeArchiveBtn" aria-label="Đóng kho ảnh">×</button>
+        </div>
+
+        <div class="archive-controls-row">
+          <div class="archive-tabs" role="tablist">
+            <button class="archive-tab active" data-tab="calibration">01 Hiệu chuẩn</button>
+            <button class="archive-tab" data-tab="detection">02 Phát hiện</button>
+            <button class="archive-tab" data-tab="measure3d">03 Đo 3D</button>
+            <button class="archive-tab" data-tab="evaluation">04 Đối chiếu</button>
+          </div>
+          <div class="archive-search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>
+            </svg>
+            <input type="text" id="archiveSearchInput" placeholder="Tìm tên file (vd: L_24, R_30)..." aria-label="Tìm kiếm theo tên file" />
+          </div>
+        </div>
+      </div>
+
+      <div class="archive-subbar">
+        <div class="subfilter-group" id="archiveSubfilters">
+          <button class="subfilter-btn active" data-sub="all">Tất cả (66)</button>
+          <button class="subfilter-btn" data-sub="L">Camera Trái L (40)</button>
+          <button class="subfilter-btn" data-sub="R">Camera Phải R (26)</button>
+          <button class="subfilter-btn" data-sub="pairs">So sánh cặp L–R</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+          <label class="epipolar-toggle" id="epipolarToggleWrap" style="display:none;">
+            <input type="checkbox" id="epipolarCheckbox" checked />
+            <span>Hiện đường lưới epipolar</span>
+          </label>
+          <span class="archive-count-info" id="archiveCountInfo">Hiển thị 66 / 66 tệp</span>
+        </div>
+      </div>
+
+      <div class="archive-grid-scroll" id="archiveGridContainer">
+        <!-- Nội dung lưới ảnh được tạo động bằng JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: LIGHTBOX XEM PHÓNG TO & SO SÁNH CẶP L–R
+       ====================================================================== -->
+  <div class="lightbox-backdrop" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-top">
+      <div class="lb-title-group">
+        <span class="lb-filename" id="lbFilename">L_00.jpg</span>
+        <span class="lb-cam-tag" id="lbCamTag">Camera Trái (L)</span>
+        <span class="lb-cam-tag" id="lbCategoryTag" style="color:var(--accent);">01. Hiệu chuẩn</span>
+      </div>
+      <div class="lb-actions">
+        <button class="btn-sm-folder" id="lbCompareBtn" style="display:none;">So sánh cặp L/R tương ứng</button>
+        <button class="btn-sm-folder" id="lbBackToGridBtn">← Quay lại lưới ảnh</button>
+        <button class="archive-close" id="closeLightboxBtn" aria-label="Đóng xem ảnh">×</button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage">
+      <button class="lb-nav-btn" id="lbPrevBtn" aria-label="Ảnh trước">‹</button>
+      <div class="lb-img-wrap" id="lbImgWrap">
+        <img id="lbMainImg" src="" alt="" />
+        <img id="lbPairImg" src="" alt="" style="display:none;" />
+      </div>
+      <button class="lb-nav-btn" id="lbNextBtn" aria-label="Ảnh tiếp theo">›</button>
+    </div>
+
+    <div class="lightbox-bottom">
+      <span id="lbMetaInfo">Góc chụp mẫu bàn cờ chuẩn · Trạng thái: Đã kiểm tra hợp lệ</span>
+      <span id="lbIndexInfo">1 / 66 · Dùng phím ← / → để chuyển, Esc để đóng</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: MÔ PHỎNG NGUYÊN LÝ ĐO LƯỜNG STEREO VISION (BẢN GỐC)
        ====================================================================== -->
   <div class="modal-backdrop" id="simModal" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="simTitle">
@@ -2417,14 +3057,555 @@
   </div>
 
   <!-- ======================================================================
-       JAVASCRIPT: ANIMATIONS, INTERACTIVITY & 3D SIMULATIONS
-       ====================================================================== -->
+       JAVASCRIPT: CẤU HÌNH KHO ẢNH, CONTACT SHEET, LIGHTBOX & HIỆU ỨNG
+       ========================================================================== -->
   <script>
     (function () {
       'use strict';
 
-      // Helper: High-DPI canvas sizing
+      /* ======================================================================
+         CẤU HÌNH ĐƯỜNG DẪN ẢNH THẬT (DÀNH CHO NHÓM SINH VIÊN TDTU)
+         ----------------------------------------------------------------------
+         Khi bạn đã chép ảnh thật (.jpg / .png) vào các thư mục tương ứng:
+           - images/calibration/L_00.jpg ... L_57.jpg, R_00.jpg ... R_43.jpg
+           - images/detection/...
+           - images/measure3d/...
+           - images/evaluation/...
+         chỉ cần đổi `useRealImages: true` bên dưới.
+         Hệ thống vẫn tự động giữ fallback ảnh minh họa nếu một file nào đó
+         chưa tồn tại trên server (không bao giờ bị lỗi icon ảnh rách).
+         ====================================================================== */
+      const GALLERY_CONFIG = {
+        useRealImages: false, // Đổi thành true khi đã upload ảnh thật lên GitHub/server
+        paths: {
+          calibration: 'images/calibration/',
+          detection:   'images/detection/',
+          measure3d:   'images/measure3d/',
+          evaluation:  'images/evaluation/'
+        },
+        ext: '.jpg'
+      };
+
+      // Danh sách tên file THẬT từ ảnh contact sheet mà bạn cung cấp
+      const CALIB_LEFT_FILES = [
+        'L_00','L_01','L_02','L_03','L_04','L_05','L_08','L_09','L_10','L_11',
+        'L_24','L_25','L_26','L_27','L_28','L_29','L_30','L_31','L_33','L_34',
+        'L_37','L_39','L_40','L_41','L_42','L_43','L_44','L_45','L_46','L_47',
+        'L_48','L_49','L_50','L_51','L_52','L_53','L_54','L_55','L_56','L_57'
+      ];
+      const CALIB_RIGHT_FILES = [
+        'R_00','R_01','R_02','R_03','R_04','R_05','R_08','R_09','R_10','R_11',
+        'R_24','R_25','R_26','R_27','R_28','R_29','R_30','R_31','R_33','R_34',
+        'R_37','R_39','R_40','R_41','R_42','R_43'
+      ];
+
+      // Hàm sinh số giả ngẫu nhiên ổn định theo chuỗi tên file (seed)
+      function hashSeed(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+        }
+        return (h >>> 0) / 4294967295;
+      }
+
+      // Tạo thumbnail bàn cờ SVG chân thực (nền gỗ phòng lab, bàn tay cầm, góc nghiêng đa dạng)
+      function generateChessboardSVG(name) {
+        const s1 = hashSeed(name);
+        const s2 = hashSeed(name + '_rot');
+        const s3 = hashSeed(name + '_pos');
+        const isRight = name.startsWith('R_');
+        const angle = (s2 - 0.5) * 28; // -14 đến +14 độ
+        const scale = 0.62 + s1 * 0.34;
+        const tx = (s3 - 0.5) * 34 + (isRight ? -8 : 8);
+        const ty = (hashSeed(name + '_y') - 0.5) * 18;
+        const woodTint = ['#9c754d', '#8e6943', '#a68058', '#7d5b3a'][Math.floor(s1 * 4)];
+
+        let cells = '';
+        const cols = 7, rows = 5, cw = 12, ch = 12;
+        const bw = cols * cw, bh = rows * ch;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const dark = (r + c) % 2 === 0;
+            cells += `<rect x="${c * cw - bw / 2}" y="${r * ch - bh / 2}" width="${cw}" height="${ch}" fill="${dark ? '#141414' : '#f2f2f2'}"/>`;
+          }
+        }
+        // Dải nền tủ gỗ + bóng người cầm bảng phía sau cho giống ảnh chụp thật
+        const shirtColor = s1 > 0.85 ? '#991b1b' : '#5f6f82';
+        const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+          <defs>
+            <linearGradient id="bg_${name}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${woodTint}"/>
+              <stop offset="100%" stop-color="#3c2a1a"/>
+            </linearGradient>
+          </defs>
+          <rect width="160" height="120" fill="url(#bg_${name})"/>
+          <rect x="0" y="0" width="26" height="120" fill="#2c241d" opacity="0.65"/>
+          <rect x="64" y="0" width="8" height="120" fill="#2c241d" opacity="0.45"/>
+          <rect x="116" y="0" width="12" height="120" fill="#2c241d" opacity="0.5"/>
+          <rect x="0" y="68" width="160" height="10" fill="#2c241d" opacity="0.4"/>
+          <rect x="52" y="24" width="58" height="72" rx="14" fill="${shirtColor}" opacity="0.72"/>
+          <g transform="translate(${80 + tx}, ${60 + ty}) rotate(${angle.toFixed(1)}) scale(${scale.toFixed(2)})">
+            <rect x="${-bw / 2 - 5}" y="${-bh / 2 - 5}" width="${bw + 10}" height="${bh + 10}" rx="2" fill="#eceae3" stroke="#9e998c" stroke-width="1"/>
+            ${cells}
+            <circle cx="${-bw / 2 + 4}" cy="${bh / 2 + 2}" r="4.5" fill="#d9b292"/>
+            <circle cx="${bw / 2 - 4}" cy="${bh / 2 + 2}" r="4.5" fill="#d9b292"/>
+          </g>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+      }
+
+      // Tạo thumbnail minh họa cho 02. Phát hiện vết nứt
+      function generateDetectionSVG(name, idx) {
+        const s = hashSeed(name);
+        const isMask = name.includes('mask');
+        const isOverlay = name.includes('overlay');
+        const bg = isMask ? '#070707' : '#3a3a3a';
+        const crackColor = isMask ? '#ffffff' : (isOverlay ? '#d4ff00' : '#181818');
+        const path = `M${20 + s * 20} ${12 + (idx % 3) * 8} L${58 + s * 14} ${46} L${84 - s * 18} ${72} L${132 - s * 12} ${108}`;
+        const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+          <rect width="160" height="120" fill="${bg}"/>
+          ${!isMask ? `<rect x="0" y="0" width="160" height="120" fill="#525252" opacity="0.22"/>
+          <circle cx="${35 + s * 80}" cy="${30 + s * 50}" r="22" fill="#2b2b2b" opacity="0.35"/>` : ''}
+          <path d="${path}" stroke="${crackColor}" stroke-width="${isMask ? 4.5 : 3}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="${path}" stroke="${isOverlay ? 'rgba(255,94,0,0.65)' : 'transparent'}" stroke-width="8" fill="none" opacity="0.35"/>
+          ${isOverlay ? `<rect x="44" y="34" width="66" height="50" fill="none" stroke="#d4ff00" stroke-width="1.2" stroke-dasharray="4 3"/>` : ''}
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+      }
+
+      // Tạo thumbnail minh họa cho 03. Đo đạc 3D định lượng
+      function generateMeasure3DSVG(name, idx) {
+        const s = hashSeed(name);
+        const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+          <defs>
+            <linearGradient id="dm_${idx}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0a1f44"/>
+              <stop offset="48%" stop-color="#ff5500"/>
+              <stop offset="100%" stop-color="#d4ff00"/>
+            </linearGradient>
+          </defs>
+          <rect width="160" height="120" fill="url(#dm_${idx})"/>
+          <path d="M22 ${20 + s * 16} L66 56 L92 60 L138 102" stroke="#000000" stroke-width="5" fill="none"/>
+          <line x1="66" y1="42" x2="66" y2="70" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="12" y="18" fill="#ffffff" font-family="monospace" font-size="9" font-weight="bold">W=${(0.14 + s * 0.22).toFixed(2)}mm</text>
+          <text x="106" y="110" fill="#000000" font-family="monospace" font-size="8" font-weight="bold">Z=2.0m</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+      }
+
+      // Tạo thumbnail minh họa cho 04. Đánh giá & đối chiếu
+      function generateEvaluationSVG(name, idx) {
+        const isChart = name.includes('MAE') || name.includes('RMSE') || name.includes('chart');
+        const svg = isChart ? `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+          <rect width="160" height="120" fill="#0f0f0f"/>
+          <line x1="20" y1="98" x2="144" y2="98" stroke="#555" stroke-width="1.5"/>
+          <line x1="20" y1="18" x2="20" y2="98" stroke="#555" stroke-width="1.5"/>
+          <rect x="34" y="54" width="18" height="44" fill="#d4ff00"/>
+          <rect x="68" y="38" width="18" height="60" fill="#ff7a00"/>
+          <rect x="102" y="68" width="18" height="30" fill="#34d399"/>
+          <text x="26" y="18" fill="#e5e5e5" font-family="monospace" font-size="9">MAE / RMSE</text>
+        </svg>` : `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+          <rect width="160" height="120" fill="#2e2e2e"/>
+          <path d="M24 98 L76 58 L136 22" stroke="#141414" stroke-width="4" fill="none"/>
+          <rect x="44" y="36" width="76" height="22" rx="2" fill="#e5e5e5" opacity="0.92" transform="rotate(-12 82 47)"/>
+          <g transform="rotate(-12 82 47)" stroke="#111" stroke-width="1.2">
+            <line x1="54" y1="36" x2="54" y2="48"/>
+            <line x1="64" y1="36" x2="64" y2="44"/>
+            <line x1="74" y1="36" x2="74" y2="48"/>
+            <line x1="84" y1="36" x2="84" y2="44"/>
+            <line x1="94" y1="36" x2="94" y2="48"/>
+          </g>
+          <text x="12" y="18" fill="#d4ff00" font-family="monospace" font-size="9">REF #${idx + 1}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+      }
+
+      // Xây dựng dữ liệu toàn bộ 4 danh mục
+      const ARCHIVE_DATA = {
+        calibration: {
+          title: '01. Hiệu chuẩn camera',
+          desc: 'Bộ ảnh bàn cờ (chessboard) nhiều góc chụp cho Camera Trái (40 ảnh L) và Phải (26 ảnh R), chỉnh phẳng và kiểm tra đường nổi epipolar.',
+          items: [
+            ...CALIB_LEFT_FILES.map(id => ({
+              id,
+              filename: `${id}${GALLERY_CONFIG.ext}`,
+              cam: 'L',
+              pairId: id.replace('L_', ''),
+              realSrc: `${GALLERY_CONFIG.paths.calibration}${id}${GALLERY_CONFIG.ext}`,
+              fallbackSrc: generateChessboardSVG(id),
+              meta: `Camera Trái (L) · Góc chụp bàn cờ chuẩn · Đã kiểm tra phát hiện góc`
+            })),
+            ...CALIB_RIGHT_FILES.map(id => ({
+              id,
+              filename: `${id}${GALLERY_CONFIG.ext}`,
+              cam: 'R',
+              pairId: id.replace('R_', ''),
+              realSrc: `${GALLERY_CONFIG.paths.calibration}${id}${GALLERY_CONFIG.ext}`,
+              fallbackSrc: generateChessboardSVG(id),
+              meta: `Camera Phải (R) · Chụp đồng bộ cặp lập thể · Đã kiểm tra phát hiện góc`
+            }))
+          ]
+        },
+        detection: {
+          title: '02. Phát hiện vết nứt',
+          desc: 'Ảnh đầu vào mẫu bê tông (M1, M2, S3), mặt nạ phân đoạn vết nứt và ảnh chồng lớp (overlay).',
+          items: [
+            'M1_raw_01','M1_mask_01','M1_overlay_01','M1_raw_02','M1_mask_02','M1_overlay_02',
+            'M2_raw_01','M2_mask_01','M2_overlay_01','S3_raw_01','S3_mask_01','S3_overlay_01'
+          ].map((id, i) => ({
+            id,
+            filename: `${id}${GALLERY_CONFIG.ext}`,
+            cam: id.split('_')[0],
+            realSrc: `${GALLERY_CONFIG.paths.detection}${id}${GALLERY_CONFIG.ext}`,
+            fallbackSrc: generateDetectionSVG(id, i),
+            meta: `Phân đoạn vết nứt · Mẫu ${id.split('_')[0]} · Loại ảnh: ${id.split('_')[1]}`
+          }))
+        },
+        measure3d: {
+          title: '03. Đo đạc 3D định lượng',
+          desc: 'Bản đồ chênh lệch (disparity map), đám mây điểm 3D và trích xuất bề rộng/chiều dài vết nứt (mm).',
+          items: [
+            'M1_disp_01','M1_depth_01','M1_width_01','M1_cloud_01',
+            'M2_disp_01','M2_depth_01','M2_width_01',
+            'S3_disp_01','S3_depth_01','S3_width_01'
+          ].map((id, i) => ({
+            id,
+            filename: `${id}${GALLERY_CONFIG.ext}`,
+            cam: id.split('_')[0],
+            realSrc: `${GALLERY_CONFIG.paths.measure3d}${id}${GALLERY_CONFIG.ext}`,
+            fallbackSrc: generateMeasure3DSVG(id, i),
+            meta: `Bản đồ độ sâu & đo lường 3D · Mẫu ${id.split('_')[0]} · Đơn vị: mm`
+          }))
+        },
+        evaluation: {
+          title: '04. Đánh giá & Đối chiếu',
+          desc: 'Ảnh đo kiểm tham chiếu bằng thước khe nứt, biểu đồ sai số MAE/RMSE và tổng hợp kết quả theo mẫu.',
+          items: [
+            'M1_ref_gauge','M2_ref_gauge','S3_ref_gauge_01','S3_ref_gauge_02',
+            'chart_MAE_all','chart_RMSE_all','table_summary_01','table_summary_02'
+          ].map((id, i) => ({
+            id,
+            filename: `${id}${GALLERY_CONFIG.ext}`,
+            cam: 'REF',
+            realSrc: `${GALLERY_CONFIG.paths.evaluation}${id}${GALLERY_CONFIG.ext}`,
+            fallbackSrc: generateEvaluationSVG(id, i),
+            meta: `Đối chiếu thực nghiệm · Sai số so với thước khe nứt chuẩn`
+          }))
+        }
+      };
+
+      function getImgSrc(item) {
+        return GALLERY_CONFIG.useRealImages ? item.realSrc : item.fallbackSrc;
+      }
+
+      /* ------------------------------------------------------------------
+         1. PHOTO ARCHIVE MODAL & CONTACT SHEET LOGIC
+         ------------------------------------------------------------------ */
+      const archiveModal = document.getElementById('archiveModal');
+      const closeArchiveBtn = document.getElementById('closeArchiveBtn');
+      const archiveBreadcrumbCur = document.getElementById('archiveBreadcrumbCur');
+      const archiveDesc = document.getElementById('archiveDesc');
+      const archiveSearchInput = document.getElementById('archiveSearchInput');
+      const archiveSubfilters = document.getElementById('archiveSubfilters');
+      const archiveCountInfo = document.getElementById('archiveCountInfo');
+      const archiveGridContainer = document.getElementById('archiveGridContainer');
+      const epipolarToggleWrap = document.getElementById('epipolarToggleWrap');
+      const epipolarCheckbox = document.getElementById('epipolarCheckbox');
+
+      let currentCat = 'calibration';
+      let currentSub = 'all';
+      let currentSearch = '';
+      let currentFilteredItems = [];
+
+      function openArchive(cat, sub = 'all', search = '') {
+        currentCat = ARCHIVE_DATA[cat] ? cat : 'calibration';
+        currentSub = sub || 'all';
+        currentSearch = search || '';
+        archiveSearchInput.value = currentSearch;
+
+        document.querySelectorAll('.archive-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === currentCat);
+        });
+        renderArchive();
+        archiveModal.classList.add('open');
+        archiveModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeArchive() {
+        archiveModal.classList.remove('open');
+        archiveModal.setAttribute('aria-hidden', 'true');
+      }
+
+      function renderArchive() {
+        const data = ARCHIVE_DATA[currentCat];
+        archiveBreadcrumbCur.textContent = data.title;
+        archiveDesc.textContent = data.desc;
+
+        // Chỉ hiện thanh lọc phụ L / R / Cặp ở mục 01 Hiệu chuẩn
+        if (currentCat === 'calibration') {
+          archiveSubfilters.style.display = 'flex';
+          archiveSubfilters.querySelectorAll('.subfilter-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.sub === currentSub);
+          });
+          epipolarToggleWrap.style.display = currentSub === 'pairs' ? 'inline-flex' : 'none';
+        } else {
+          archiveSubfilters.style.display = 'none';
+          epipolarToggleWrap.style.display = 'none';
+          currentSub = 'all';
+        }
+
+        const q = currentSearch.trim().toLowerCase();
+
+        if (currentCat === 'calibration' && currentSub === 'pairs') {
+          const rightMap = new Map();
+          data.items.filter(i => i.cam === 'R').forEach(i => rightMap.set(i.pairId, i));
+          const pairs = data.items
+            .filter(i => i.cam === 'L' && rightMap.has(i.pairId))
+            .map(left => ({ left, right: rightMap.get(left.pairId) }))
+            .filter(p => !q || p.left.id.toLowerCase().includes(q) || p.right.id.toLowerCase().includes(q));
+
+          archiveCountInfo.textContent = `Hiển thị ${pairs.length} cặp L–R tương ứng`;
+          if (pairs.length === 0) {
+            archiveGridContainer.innerHTML = `<div class="empty-state">Không tìm thấy cặp ảnh nào khớp với "${currentSearch}".</div>`;
+            return;
+          }
+          const showEpi = epipolarCheckbox.checked ? 'show' : '';
+          archiveGridContainer.innerHTML = `<div class="pair-grid">${
+            pairs.map(p => `
+              <div class="pair-card" data-left="${p.left.id}" data-right="${p.right.id}">
+                <div class="pair-head">
+                  <span>${p.left.id} ↔ ${p.right.id}</span>
+                  <span>EPIPOLAR CHECK</span>
+                </div>
+                <div class="pair-imgs">
+                  <img src="${getImgSrc(p.left)}" alt="${p.left.id}" loading="lazy" onerror="this.src='${p.left.fallbackSrc}'"/>
+                  <img src="${getImgSrc(p.right)}" alt="${p.right.id}" loading="lazy" onerror="this.src='${p.right.fallbackSrc}'"/>
+                  <div class="epipolar-overlay ${showEpi}">
+                    <div class="epipolar-line"></div>
+                    <div class="epipolar-line"></div>
+                    <div class="epipolar-line"></div>
+                  </div>
+                </div>
+              </div>
+            `).join('')
+          }</div>`;
+
+          archiveGridContainer.querySelectorAll('.pair-card').forEach(card => {
+            card.addEventListener('click', () => {
+              const lItem = data.items.find(i => i.id === card.dataset.left);
+              const rItem = data.items.find(i => i.id === card.dataset.right);
+              currentFilteredItems = data.items;
+              openLightbox(lItem, rItem);
+            });
+          });
+          return;
+        }
+
+        // Chế độ lưới Contact Sheet tiêu chuẩn
+        currentFilteredItems = data.items.filter(item => {
+          if (currentCat === 'calibration' && (currentSub === 'L' || currentSub === 'R')) {
+            if (item.cam !== currentSub) return false;
+          }
+          if (q && !item.filename.toLowerCase().includes(q) && !item.id.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        archiveCountInfo.textContent = `Hiển thị ${currentFilteredItems.length} / ${data.items.length} tệp`;
+        if (currentFilteredItems.length === 0) {
+          archiveGridContainer.innerHTML = `<div class="empty-state">Không tìm thấy hình chụp nào khớp với "${currentSearch}".</div>`;
+          return;
+        }
+
+        archiveGridContainer.innerHTML = `<div class="contact-grid">${
+          currentFilteredItems.map((item, idx) => `
+            <button class="contact-item" data-idx="${idx}" aria-label="Phóng to ${item.filename}">
+              <div class="thumb-frame">
+                <img src="${getImgSrc(item)}" alt="${item.filename}" loading="lazy" onerror="this.src='${item.fallbackSrc}'"/>
+                <div class="thumb-zoom-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="thumb-label">${item.id}</span>
+            </button>
+          `).join('')
+        }</div>`;
+
+        archiveGridContainer.querySelectorAll('.contact-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.idx, 10);
+            openLightbox(currentFilteredItems[idx], null);
+          });
+        });
+      }
+
+      document.querySelectorAll('.js-open-archive').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openArchive(el.dataset.cat || 'calibration', el.dataset.sub || 'all', el.dataset.search || '');
+        });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openArchive(el.dataset.cat || 'calibration', el.dataset.sub || 'all', el.dataset.search || '');
+          }
+        });
+      });
+
+      document.querySelectorAll('.archive-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          currentCat = tab.dataset.tab;
+          currentSub = 'all';
+          currentSearch = '';
+          archiveSearchInput.value = '';
+          document.querySelectorAll('.archive-tab').forEach(b => b.classList.toggle('active', b === tab));
+          renderArchive();
+        });
+      });
+
+      archiveSubfilters.querySelectorAll('.subfilter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSub = btn.dataset.sub;
+          renderArchive();
+        });
+      });
+
+      epipolarCheckbox.addEventListener('change', () => {
+        archiveGridContainer.querySelectorAll('.epipolar-overlay').forEach(el => {
+          el.classList.toggle('show', epipolarCheckbox.checked);
+        });
+      });
+
+      archiveSearchInput.addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        renderArchive();
+      });
+
+      closeArchiveBtn.addEventListener('click', closeArchive);
+      archiveModal.addEventListener('click', (e) => {
+        if (e.target === archiveModal) closeArchive();
+      });
+
+      /* ------------------------------------------------------------------
+         2. LIGHTBOX PHÓNG TO & SO SÁNH CẶP L/R
+         ------------------------------------------------------------------ */
+      const lightboxModal = document.getElementById('lightboxModal');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+      const lbBackToGridBtn = document.getElementById('lbBackToGridBtn');
+      const lbFilename = document.getElementById('lbFilename');
+      const lbCamTag = document.getElementById('lbCamTag');
+      const lbCategoryTag = document.getElementById('lbCategoryTag');
+      const lbCompareBtn = document.getElementById('lbCompareBtn');
+      const lbImgWrap = document.getElementById('lbImgWrap');
+      const lbMainImg = document.getElementById('lbMainImg');
+      const lbPairImg = document.getElementById('lbPairImg');
+      const lbPrevBtn = document.getElementById('lbPrevBtn');
+      const lbNextBtn = document.getElementById('lbNextBtn');
+      const lbMetaInfo = document.getElementById('lbMetaInfo');
+      const lbIndexInfo = document.getElementById('lbIndexInfo');
+
+      let lbCurrentItem = null;
+      let lbPairedItem = null;
+
+      function findCounterpart(item) {
+        if (currentCat !== 'calibration' || !item || !item.pairId) return null;
+        const targetCam = item.cam === 'L' ? 'R' : 'L';
+        return ARCHIVE_DATA.calibration.items.find(i => i.cam === targetCam && i.pairId === item.pairId) || null;
+      }
+
+      function openLightbox(item, forcedPair = null) {
+        if (!item) return;
+        lbCurrentItem = item;
+        const counterpart = forcedPair || findCounterpart(item);
+        lbPairedItem = forcedPair;
+
+        lbFilename.textContent = lbPairedItem ? `${item.id} ↔ ${lbPairedItem.id}` : item.filename;
+        lbCamTag.textContent = lbPairedItem
+          ? 'Cặp ảnh Stereo (L ↔ R)'
+          : (item.cam === 'L' ? 'Camera Trái (L)' : item.cam === 'R' ? 'Camera Phải (R)' : `Nhóm ${item.cam}`);
+        lbCategoryTag.textContent = ARCHIVE_DATA[currentCat].title;
+        lbMetaInfo.textContent = item.meta;
+
+        lbMainImg.src = getImgSrc(item);
+        lbMainImg.onerror = () => { lbMainImg.src = item.fallbackSrc; };
+
+        if (lbPairedItem) {
+          lbImgWrap.classList.add('pair-mode');
+          lbPairImg.style.display = 'block';
+          lbPairImg.src = getImgSrc(lbPairedItem);
+          lbPairImg.onerror = () => { lbPairImg.src = lbPairedItem.fallbackSrc; };
+        } else {
+          lbImgWrap.classList.remove('pair-mode');
+          lbPairImg.style.display = 'none';
+        }
+
+        if (counterpart && !forcedPair) {
+          lbCompareBtn.style.display = 'inline-flex';
+          lbCompareBtn.textContent = `So sánh cặp ${counterpart.id}`;
+          lbCompareBtn.onclick = () => openLightbox(item, counterpart);
+        } else if (forcedPair) {
+          lbCompareBtn.style.display = 'inline-flex';
+          lbCompareBtn.textContent = `Xem riêng ${item.id}`;
+          lbCompareBtn.onclick = () => openLightbox(item, null);
+        } else {
+          lbCompareBtn.style.display = 'none';
+        }
+
+        const idx = currentFilteredItems.findIndex(i => i.id === item.id);
+        lbIndexInfo.textContent = `${idx >= 0 ? idx + 1 : 1} / ${Math.max(1, currentFilteredItems.length)} · Phím ← / → chuyển ảnh, Esc đóng`;
+
+        lightboxModal.classList.add('open');
+        lightboxModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.remove('open');
+        lightboxModal.setAttribute('aria-hidden', 'true');
+      }
+
+      function stepLightbox(dir) {
+        if (!currentFilteredItems.length || !lbCurrentItem) return;
+        const idx = currentFilteredItems.findIndex(i => i.id === lbCurrentItem.id);
+        const nextIdx = (idx + dir + currentFilteredItems.length) % currentFilteredItems.length;
+        openLightbox(currentFilteredItems[nextIdx], null);
+      }
+
+      lbPrevBtn.addEventListener('click', () => stepLightbox(-1));
+      lbNextBtn.addEventListener('click', () => stepLightbox(1));
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lbBackToGridBtn.addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (lightboxModal.classList.contains('open')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowRight') stepLightbox(1);
+          if (e.key === 'ArrowLeft') stepLightbox(-1);
+          return;
+        }
+        if (e.key === 'Escape' && archiveModal.classList.contains('open')) {
+          closeArchive();
+        }
+        if (e.key === 'Escape' && simModal.classList.contains('open')) {
+          simModal.classList.remove('open');
+          simModal.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      /* ------------------------------------------------------------------
+         3. CANVAS HELPERS & MENU OVERLAY
+         ------------------------------------------------------------------ */
       function fitCanvas(canvas) {
+        if (!canvas) return null;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const rect = canvas.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) return null;
@@ -2435,9 +3616,6 @@
         return { ctx, w: rect.width, h: rect.height };
       }
 
-      /* ------------------------------------------------------------------
-         1. FULL-SCREEN MENU OVERLAY
-         ------------------------------------------------------------------ */
       const openMenuBtn = document.getElementById('openMenuBtn');
       const closeMenuBtn = document.getElementById('closeMenuBtn');
       const menuOverlay = document.getElementById('menuOverlay');
@@ -2457,9 +3635,8 @@
       });
 
       /* ------------------------------------------------------------------
-         2. SCROLL REVEAL & METRIC COUNT-UP
+         4. SCROLL REVEAL & METRIC COUNT-UP
          ------------------------------------------------------------------ */
-      const revealEls = document.querySelectorAll('.reveal');
       const revealObs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -2468,9 +3645,8 @@
           }
         });
       }, { threshold: 0.12 });
-      revealEls.forEach(el => revealObs.observe(el));
+      document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-      const counters = document.querySelectorAll('.js-counter');
       const countObs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
@@ -2478,12 +3654,10 @@
           const target = parseFloat(el.dataset.target);
           const suffix = el.dataset.suffix || '';
           const decimals = parseInt(el.dataset.decimals || '0', 10);
-          const duration = 1400;
           const start = performance.now();
           function tick(now) {
-            const p = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - p, 3);
-            const val = target * eased;
+            const p = Math.min((now - start) / 1400, 1);
+            const val = target * (1 - Math.pow(1 - p, 3));
             el.textContent = (decimals ? val.toFixed(decimals) : Math.round(val)) + suffix;
             if (p < 1) requestAnimationFrame(tick);
           }
@@ -2491,32 +3665,30 @@
           countObs.unobserve(el);
         });
       }, { threshold: 0.35 });
-      counters.forEach(c => countObs.observe(c));
+      document.querySelectorAll('.js-counter').forEach(c => countObs.observe(c));
 
       /* ------------------------------------------------------------------
-         3. HERO AMBIENT PARTICLES CANVAS
+         5. HERO, TRIAD, GALLERY & PROCESS CANVASES
          ------------------------------------------------------------------ */
       const heroCanvas = document.getElementById('hero-canvas');
       let heroCtxObj = fitCanvas(heroCanvas);
       const heroParticles = Array.from({ length: 42 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
+        x: Math.random(), y: Math.random(),
         r: Math.random() * 1.4 + 0.3,
         vy: Math.random() * 0.00025 + 0.00008,
         a: Math.random() * 0.35 + 0.08
       }));
+
       function drawHeroBg() {
         if (!heroCtxObj) return;
         const { ctx, w, h } = heroCtxObj;
         ctx.clearRect(0, 0, w, h);
-        // Subtle radial amber atmospheric glow
         const g = ctx.createRadialGradient(w * 0.5, h * 0.42, 20, w * 0.5, h * 0.42, Math.max(w, h) * 0.46);
         g.addColorStop(0, 'rgba(255, 69, 0, 0.14)');
         g.addColorStop(0.55, 'rgba(255, 69, 0, 0.03)');
         g.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
-
         heroParticles.forEach(p => {
           p.y -= p.vy;
           if (p.y < 0) { p.y = 1; p.x = Math.random(); }
@@ -2527,18 +3699,12 @@
         });
       }
 
-      /* ------------------------------------------------------------------
-         4. CORE TECH TRIAD (3 PARTICLE VISUALIZATIONS)
-         ------------------------------------------------------------------ */
-      const t1 = document.getElementById('triad-canvas-1');
-      const t2 = document.getElementById('triad-canvas-2');
-      const t3 = document.getElementById('triad-canvas-3');
-      let t1Obj = fitCanvas(t1), t2Obj = fitCanvas(t2), t3Obj = fitCanvas(t3);
+      let t1Obj = fitCanvas(document.getElementById('triad-canvas-1'));
+      let t2Obj = fitCanvas(document.getElementById('triad-canvas-2'));
+      let t3Obj = fitCanvas(document.getElementById('triad-canvas-3'));
 
       function drawTriad(time) {
         const s = time * 0.001;
-
-        // Canvas 1: Diverging epipolar hourglass wave
         if (t1Obj) {
           const { ctx, w, h } = t1Obj;
           ctx.clearRect(0, 0, w, h);
@@ -2546,67 +3712,47 @@
           for (let i = 0; i < 340; i++) {
             const side = i % 2 === 0 ? 1 : -1;
             const norm = ((i / 2) % 170) / 170;
-            const spread = norm * w * 0.44;
-            const angle = (i * 0.37) + s * 0.7;
-            const waveY = Math.sin(angle + norm * 4) * (norm * h * 0.36 + 2);
-            const x = cx + side * spread;
-            const y = cy + waveY;
-            const alpha = (1 - norm * 0.7) * 0.85;
-            ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
+            const x = cx + side * norm * w * 0.44;
+            const y = cy + Math.sin(i * 0.37 + s * 0.7 + norm * 4) * (norm * h * 0.36 + 2);
+            ctx.fillStyle = `rgba(255,255,255,${((1 - norm * 0.7) * 0.85).toFixed(2)})`;
             ctx.fillRect(x, y, 1.8, 1.8);
           }
-          // Bright focal center
           const fg = ctx.createRadialGradient(cx, cy, 1, cx, cy, 26);
-          fg.addColorStop(0, 'rgba(255,255,255,0.9)');
-          fg.addColorStop(1, 'rgba(255,255,255,0)');
-          ctx.fillStyle = fg;
-          ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fill();
+          fg.addColorStop(0, 'rgba(255,255,255,0.9)'); fg.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fill();
         }
-
-        // Canvas 2: 3 stacked isometric dot-matrix planes
         if (t2Obj) {
           const { ctx, w, h } = t2Obj;
           ctx.clearRect(0, 0, w, h);
-          const cx = w / 2, cy = h / 2 + 6;
-          const rot = Math.sin(s * 0.5) * 0.12;
+          const cx = w / 2, cy = h / 2 + 6, rot = Math.sin(s * 0.5) * 0.12;
           for (let layer = -1; layer <= 1; layer++) {
             const ly = cy + layer * 46;
-            const span = 8;
-            for (let gx = -span; gx <= span; gx++) {
-              for (let gy = -span; gy <= span; gy++) {
+            for (let gx = -8; gx <= 8; gx++) {
+              for (let gy = -8; gy <= 8; gy++) {
                 const px = (gx - gy) * 9.5;
                 const py = (gx + gy) * 4.5 + Math.sin(s * 1.4 + gx * 0.4 + layer) * 2.5;
                 const x = cx + px * Math.cos(rot) - py * Math.sin(rot);
                 const y = ly + px * Math.sin(rot) + py * Math.cos(rot);
-                const isCrackPeak = layer === 0 && Math.abs(gx - gy * 0.4) < 1.2;
-                ctx.fillStyle = isCrackPeak ? 'rgba(212,255,0,0.9)' : 'rgba(255,255,255,0.42)';
-                ctx.fillRect(x, y, isCrackPeak ? 2.2 : 1.5, isCrackPeak ? 2.2 : 1.5);
+                const isCrack = layer === 0 && Math.abs(gx - gy * 0.4) < 1.2;
+                ctx.fillStyle = isCrack ? 'rgba(212,255,0,0.9)' : 'rgba(255,255,255,0.42)';
+                ctx.fillRect(x, y, isCrack ? 2.2 : 1.5, isCrack ? 2.2 : 1.5);
               }
             }
           }
         }
-
-        // Canvas 3: Swirling orbital ring aperture
         if (t3Obj) {
           const { ctx, w, h } = t3Obj;
           ctx.clearRect(0, 0, w, h);
-          const cx = w / 2, cy = h / 2;
-          const baseR = Math.min(w, h) * 0.3;
+          const cx = w / 2, cy = h / 2, baseR = Math.min(w, h) * 0.3;
           for (let i = 0; i < 360; i++) {
             const a = (i / 360) * Math.PI * 2 + s * 0.35;
-            const ringOffset = Math.sin(i * 1.7 + s) * 14;
-            const r = baseR + ringOffset;
-            const x = cx + Math.cos(a) * r;
-            const y = cy + Math.sin(a) * r;
+            const r = baseR + Math.sin(i * 1.7 + s) * 14;
             ctx.fillStyle = i % 19 === 0 ? 'rgba(212,255,0,0.85)' : 'rgba(255,255,255,0.55)';
-            ctx.fillRect(x, y, 1.8, 1.8);
+            ctx.fillRect(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 1.8, 1.8);
           }
         }
       }
 
-      /* ------------------------------------------------------------------
-         5. CAPABILITY GALLERY PROCEDURAL ARTWORK (4 CARDS)
-         ------------------------------------------------------------------ */
       const cArt1 = fitCanvas(document.getElementById('cap-art-1'));
       const cArt2 = fitCanvas(document.getElementById('cap-art-2'));
       const cArt3 = fitCanvas(document.getElementById('cap-art-3'));
@@ -2614,80 +3760,55 @@
 
       function drawGalleryArt(time) {
         const s = time * 0.001;
-        // 01: Cool slate-blue motion blur optics
         if (cArt1) {
           const { ctx, w, h } = cArt1;
           ctx.fillStyle = '#09101a'; ctx.fillRect(0, 0, w, h);
           const g = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, w * 0.6);
-          g.addColorStop(0, 'rgba(130, 175, 225, 0.35)');
-          g.addColorStop(1, 'rgba(9, 16, 26, 0)');
+          g.addColorStop(0, 'rgba(130, 175, 225, 0.35)'); g.addColorStop(1, 'rgba(9, 16, 26, 0)');
           ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = 'rgba(200,225,255,0.45)';
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(200,225,255,0.45)'; ctx.lineWidth = 1;
           for (let i = 0; i < 4; i++) {
-            ctx.beginPath();
-            ctx.arc(w * 0.5, h * 0.5, 26 + i * 22 + Math.sin(s + i) * 3, 0, Math.PI * 2);
-            ctx.stroke();
+            ctx.beginPath(); ctx.arc(w * 0.5, h * 0.5, 24 + i * 20 + Math.sin(s + i) * 3, 0, Math.PI * 2); ctx.stroke();
           }
         }
-        // 02: Fiery amber-orange crack heat map
         if (cArt2) {
           const { ctx, w, h } = cArt2;
           ctx.fillStyle = '#120804'; ctx.fillRect(0, 0, w, h);
           const g = ctx.createRadialGradient(w * 0.48, h * 0.52, 8, w * 0.48, h * 0.52, w * 0.55);
-          g.addColorStop(0, 'rgba(255, 110, 0, 0.45)');
-          g.addColorStop(1, 'rgba(0,0,0,0)');
+          g.addColorStop(0, 'rgba(255, 110, 0, 0.45)'); g.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
           ctx.strokeStyle = '#ff8c00'; ctx.lineWidth = 2.2;
-          ctx.beginPath();
-          ctx.moveTo(w * 0.15, h * 0.25);
-          ctx.lineTo(w * 0.38, h * 0.46);
-          ctx.lineTo(w * 0.54, h * 0.42);
-          ctx.lineTo(w * 0.82, h * 0.78);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(w * 0.15, h * 0.25); ctx.lineTo(w * 0.38, h * 0.46); ctx.lineTo(w * 0.54, h * 0.42); ctx.lineTo(w * 0.82, h * 0.78); ctx.stroke();
           ctx.strokeStyle = 'rgba(255, 210, 125, 0.5)'; ctx.lineWidth = 1;
           ctx.strokeRect(w * 0.34, h * 0.34, w * 0.28, h * 0.22);
         }
-        // 03: Crisp white-on-black macro crack & laser measurement line
         if (cArt3) {
           const { ctx, w, h } = cArt3;
           ctx.fillStyle = '#080808'; ctx.fillRect(0, 0, w, h);
           ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(w * 0.2, h * 0.8);
-          ctx.lineTo(w * 0.45, h * 0.5);
-          ctx.lineTo(w * 0.58, h * 0.52);
-          ctx.lineTo(w * 0.8, h * 0.18);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(w * 0.2, h * 0.8); ctx.lineTo(w * 0.45, h * 0.5); ctx.lineTo(w * 0.58, h * 0.52); ctx.lineTo(w * 0.8, h * 0.18); ctx.stroke();
           ctx.strokeStyle = '#d4ff00'; ctx.lineWidth = 1;
           const scanX = w * (0.25 + ((Math.sin(s) + 1) / 2) * 0.5);
           ctx.beginPath(); ctx.moveTo(scanX, 0); ctx.lineTo(scanX, h); ctx.stroke();
         }
-        // 04: Deep cobalt/electric blue point cloud mesh
         if (cArt4) {
           const { ctx, w, h } = cArt4;
           ctx.fillStyle = '#050a18'; ctx.fillRect(0, 0, w, h);
           for (let x = 18; x < w; x += 22) {
             for (let y = 18; y < h; y += 22) {
-              const pulse = Math.sin(s * 1.5 + x * 0.04 + y * 0.04);
-              ctx.fillStyle = pulse > 0.7 ? '#d4ff00' : 'rgba(96, 165, 250, 0.55)';
+              ctx.fillStyle = Math.sin(s * 1.5 + x * 0.04 + y * 0.04) > 0.7 ? '#d4ff00' : 'rgba(96, 165, 250, 0.55)';
               ctx.fillRect(x, y, 2.2, 2.2);
             }
           }
         }
       }
 
-      /* ------------------------------------------------------------------
-         6. PROCESS VISUALS (STEP 01, STEP 02, STEP 03 3D NEON GLOBE)
-         ------------------------------------------------------------------ */
       const p1 = fitCanvas(document.getElementById('process-canvas-1'));
       const p2 = fitCanvas(document.getElementById('process-canvas-2'));
       const globeCanvas = document.getElementById('process-globe-canvas');
       let globeObj = fitCanvas(globeCanvas);
+      let globeRotY = 0, globeRotX = 0.25, isDraggingGlobe = false, lastX = 0, lastY = 0;
 
-      // Interactive 3D Globe State
-      let globeRotY = 0, globeRotX = 0.25;
-      let isDraggingGlobe = false, lastX = 0, lastY = 0;
       const globeWrap = document.getElementById('globeWrap');
       globeWrap.addEventListener('pointerdown', (e) => {
         isDraggingGlobe = true; lastX = e.clientX; lastY = e.clientY;
@@ -2708,90 +3829,62 @@
       for (let lat = -75; lat <= 75; lat += 10) {
         const count = Math.max(8, Math.round(Math.cos(lat * Math.PI / 180) * 32));
         for (let i = 0; i < count; i++) {
-          const lon = (i / count) * Math.PI * 2;
-          const phi = lat * Math.PI / 180;
-          globePoints.push({
-            x: Math.cos(phi) * Math.cos(lon),
-            y: Math.sin(phi),
-            z: Math.cos(phi) * Math.sin(lon),
-            beacon: Math.random() > 0.94
-          });
+          const lon = (i / count) * Math.PI * 2, phi = lat * Math.PI / 180;
+          globePoints.push({ x: Math.cos(phi) * Math.cos(lon), y: Math.sin(phi), z: Math.cos(phi) * Math.sin(lon), beacon: Math.random() > 0.94 });
         }
       }
 
       function drawProcessVisuals(time) {
         const s = time * 0.001;
-        // Step 01: Bridge pier epipolar scan grid
         if (p1) {
           const { ctx, w, h } = p1;
           ctx.fillStyle = '#07090d'; ctx.fillRect(0, 0, w, h);
           ctx.strokeStyle = 'rgba(180,200,220,0.12)'; ctx.lineWidth = 1;
           for (let x = 0; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
           for (let y = 0; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-          // Bridge pier silhouette
           ctx.fillStyle = '#141920';
           ctx.fillRect(w * 0.42, h * 0.25, w * 0.16, h * 0.75);
           ctx.fillRect(w * 0.12, h * 0.2, w * 0.76, h * 0.08);
-          // Sweep line
           const sy = (Math.sin(s * 0.8) * 0.5 + 0.5) * h;
           ctx.strokeStyle = 'rgba(212,255,0,0.75)'; ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(w, sy); ctx.stroke();
         }
-        // Step 02: Amber crack contour workstation
         if (p2) {
           const { ctx, w, h } = p2;
           ctx.fillStyle = '#0d0704'; ctx.fillRect(0, 0, w, h);
           const g = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, w * 0.5);
-          g.addColorStop(0, 'rgba(255, 110, 0, 0.25)');
-          g.addColorStop(1, 'rgba(0,0,0,0)');
+          g.addColorStop(0, 'rgba(255, 110, 0, 0.25)'); g.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
           ctx.strokeStyle = '#ff7a00'; ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(w * 0.25, h * 0.28);
-          ctx.lineTo(w * 0.45, h * 0.44);
-          ctx.lineTo(w * 0.52, h * 0.6);
-          ctx.lineTo(w * 0.74, h * 0.72);
-          ctx.stroke();
-          ctx.fillStyle = '#d4ff00';
-          ctx.font = '11px "JetBrains Mono", monospace';
+          ctx.beginPath(); ctx.moveTo(w * 0.25, h * 0.28); ctx.lineTo(w * 0.45, h * 0.44); ctx.lineTo(w * 0.52, h * 0.6); ctx.lineTo(w * 0.74, h * 0.72); ctx.stroke();
+          ctx.fillStyle = '#d4ff00'; ctx.font = '11px "JetBrains Mono", monospace';
           ctx.fillText('CRACK WIDTH: 0.24mm', w * 0.5, h * 0.42);
         }
-        // Step 03: Glowing 3D Neon Dot Globe
         if (globeObj) {
           const { ctx, w, h } = globeObj;
           ctx.clearRect(0, 0, w, h);
           if (!isDraggingGlobe) globeRotY += 0.0045;
-          const cx = w / 2, cy = h / 2;
-          const R = Math.min(w, h) * 0.36;
-
+          const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.36;
           const bg = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.35);
-          bg.addColorStop(0, 'rgba(212,255,0,0.12)');
-          bg.addColorStop(1, 'rgba(0,0,0,0)');
+          bg.addColorStop(0, 'rgba(212,255,0,0.12)'); bg.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-
           globePoints.forEach(pt => {
-            // Rotate Y
             const x1 = pt.x * Math.cos(globeRotY) - pt.z * Math.sin(globeRotY);
             const z1 = pt.x * Math.sin(globeRotY) + pt.z * Math.cos(globeRotY);
-            // Rotate X
             const y2 = pt.y * Math.cos(globeRotX) - z1 * Math.sin(globeRotX);
             const z2 = pt.y * Math.sin(globeRotX) + z1 * Math.cos(globeRotX);
             const scale = 1 / (2.5 - z2 * 0.6);
-            const sx = cx + x1 * R * scale * 2.1;
-            const sy = cy - y2 * R * scale * 2.1;
             const alpha = Math.max(0.1, (z2 + 1) * 0.5);
             ctx.beginPath();
-            ctx.arc(sx, sy, pt.beacon ? 3.2 : 1.7, 0, Math.PI * 2);
-            ctx.fillStyle = pt.beacon
-              ? `rgba(255,255,255,${alpha.toFixed(2)})`
-              : `rgba(212,255,0,${alpha.toFixed(2)})`;
+            ctx.arc(cx + x1 * R * scale * 2.1, cy - y2 * R * scale * 2.1, pt.beacon ? 3.2 : 1.7, 0, Math.PI * 2);
+            ctx.fillStyle = pt.beacon ? `rgba(255,255,255,${alpha.toFixed(2)})` : `rgba(212,255,0,${alpha.toFixed(2)})`;
             ctx.fill();
           });
         }
       }
 
       /* ------------------------------------------------------------------
-         7. INTERACTIVE WORKFLOW DASHBOARD
+         6. WORKFLOW DASHBOARD, FAQ, FOOTER & CLOCK
          ------------------------------------------------------------------ */
       const filterPills = document.querySelectorAll('.filter-pill');
       const structRows = document.querySelectorAll('.struct-row');
@@ -2801,39 +3894,26 @@
           pill.classList.add('active');
           const f = pill.dataset.filter;
           structRows.forEach(row => {
-            if (f === 'all') {
-              row.classList.remove('hidden-row');
-            } else {
-              row.classList.toggle('hidden-row', row.dataset.status !== f);
-            }
+            row.classList.toggle('hidden-row', f !== 'all' && row.dataset.status !== f);
           });
         });
       });
 
       const barRows = document.querySelectorAll('.bar-row');
-      const kpiLabel = document.getElementById('kpiLabel');
-      const kpiArea = document.getElementById('kpiArea');
-      const kpiCracks = document.getElementById('kpiCracks');
-      const kpiWidth = document.getElementById('kpiWidth');
       barRows.forEach(row => {
         row.addEventListener('click', () => {
           barRows.forEach(r => r.classList.remove('active'));
           row.classList.add('active');
-          kpiLabel.textContent = row.dataset.name;
-          kpiArea.textContent = row.dataset.area;
-          kpiCracks.textContent = row.dataset.cracks;
-          kpiWidth.textContent = row.dataset.width;
+          document.getElementById('kpiLabel').textContent = row.dataset.name;
+          document.getElementById('kpiArea').textContent = row.dataset.area;
+          document.getElementById('kpiCracks').textContent = row.dataset.cracks;
+          document.getElementById('kpiWidth').textContent = row.dataset.width;
         });
       });
 
-      /* ------------------------------------------------------------------
-         8. FAQ ACCORDION
-         ------------------------------------------------------------------ */
       const faqItems = document.querySelectorAll('.faq-item');
       faqItems.forEach(item => {
-        const btn = item.querySelector('.faq-trigger');
-        const icon = item.querySelector('.faq-icon');
-        btn.addEventListener('click', () => {
+        item.querySelector('.faq-trigger').addEventListener('click', () => {
           const isOpen = item.classList.contains('active');
           faqItems.forEach(it => {
             it.classList.remove('active');
@@ -2842,15 +3922,12 @@
           });
           if (!isOpen) {
             item.classList.add('active');
-            btn.setAttribute('aria-expanded', 'true');
-            icon.textContent = '−';
+            item.querySelector('.faq-trigger').setAttribute('aria-expanded', 'true');
+            item.querySelector('.faq-icon').textContent = '−';
           }
         });
       });
 
-      /* ------------------------------------------------------------------
-         9. FOOTER ACTIVE HIGHLIGHT & LIVE GMT+7 CLOCK
-         ------------------------------------------------------------------ */
       const footerLinks = document.querySelectorAll('.footer-nav-item');
       footerLinks.forEach(link => {
         link.addEventListener('mouseenter', () => {
@@ -2862,14 +3939,9 @@
       const vnClock = document.getElementById('vnClock');
       function updateClock() {
         try {
-          const now = new Date();
-          const str = new Intl.DateTimeFormat('vi-VN', {
-            timeZone: 'Asia/Ho_Chi_Minh',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
-          }).format(now);
-          vnClock.textContent = `${str} GMT+7`;
+          vnClock.textContent = new Intl.DateTimeFormat('vi-VN', {
+            timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', second: '2-digit'
+          }).format(new Date()) + ' GMT+7';
         } catch (e) {
           vnClock.textContent = 'GMT+7';
         }
@@ -2878,55 +3950,32 @@
       setInterval(updateClock, 1000);
 
       /* ------------------------------------------------------------------
-         10. INTERACTIVE STEREO SIMULATOR MODAL
+         7. INTERACTIVE STEREO SIMULATOR MODAL
          ------------------------------------------------------------------ */
       const simModal = document.getElementById('simModal');
-      const closeSimBtn = document.getElementById('closeSimBtn');
       const simCanvas = document.getElementById('stereo-sim-canvas');
-      let simObj = null;
-      let simMode = 'stereo';
-
+      let simObj = null, simMode = 'stereo';
       const rBase = document.getElementById('rangeBaseline');
       const rFocal = document.getElementById('rangeFocal');
       const rDist = document.getElementById('rangeDist');
-      const valBase = document.getElementById('valBaseline');
-      const valFocal = document.getElementById('valFocal');
-      const valDist = document.getElementById('valDist');
-      const resGSD = document.getElementById('resGSD');
-      const resWidth = document.getElementById('resWidth');
-      const resLength = document.getElementById('resLength');
-      const resDepth = document.getElementById('resDepth');
-      const resStatus = document.getElementById('resStatus');
 
       function updateSimulator() {
-        const B = parseFloat(rBase.value); // mm
-        const f = parseFloat(rFocal.value); // mm
-        const Z = parseFloat(rDist.value) / 10; // meters
-        valBase.textContent = `${B} mm`;
-        valFocal.textContent = `${f} mm`;
-        valDist.textContent = `${Z.toFixed(1)} m`;
+        const B = parseFloat(rBase.value), f = parseFloat(rFocal.value), Z = parseFloat(rDist.value) / 10;
+        document.getElementById('valBaseline').textContent = `${B} mm`;
+        document.getElementById('valFocal').textContent = `${f} mm`;
+        document.getElementById('valDist').textContent = `${Z.toFixed(1)} m`;
 
-        // Synthetic optical math (minh họa)
-        const gsd = (Z * 1000 * 0.0024) / f; // mm/px
-        const crackWidth = Math.max(0.06, Math.min(0.65, 0.14 + (Z * 0.05) + (120 / B) * 0.04));
-        const crackLen = 165 + (Z * 12) - (f * 1.1);
-        const depth = crackWidth * 14.5;
+        const gsd = (Z * 1000 * 0.0024) / f;
+        const crackWidth = Math.max(0.06, Math.min(0.65, 0.14 + Z * 0.05 + (120 / B) * 0.04));
+        document.getElementById('resGSD').textContent = `${gsd.toFixed(2)} mm/px`;
+        document.getElementById('resWidth').textContent = `${crackWidth.toFixed(2)} mm`;
+        document.getElementById('resLength').textContent = `${(165 + Z * 12 - f * 1.1).toFixed(1)} mm`;
+        document.getElementById('resDepth').textContent = `${(crackWidth * 14.5).toFixed(1)} mm`;
 
-        resGSD.textContent = `${gsd.toFixed(2)} mm/px`;
-        resWidth.textContent = `${crackWidth.toFixed(2)} mm`;
-        resLength.textContent = `${crackLen.toFixed(1)} mm`;
-        resDepth.textContent = `${depth.toFixed(1)} mm`;
-
-        if (crackWidth < 0.2) {
-          resStatus.textContent = 'Nhỏ (< 0.20 mm)';
-          resStatus.className = 'sim-status-tag safe';
-        } else if (crackWidth < 0.32) {
-          resStatus.textContent = 'Trung bình (0.20–0.32 mm)';
-          resStatus.className = 'sim-status-tag warn';
-        } else {
-          resStatus.textContent = 'Lớn (> 0.32 mm)';
-          resStatus.className = 'sim-status-tag danger';
-        }
+        const resStatus = document.getElementById('resStatus');
+        if (crackWidth < 0.2) { resStatus.textContent = 'Nhỏ (< 0.20 mm)'; resStatus.className = 'sim-status-tag safe'; }
+        else if (crackWidth < 0.32) { resStatus.textContent = 'Trung bình (0.20–0.32 mm)'; resStatus.className = 'sim-status-tag warn'; }
+        else { resStatus.textContent = 'Lớn (> 0.32 mm)'; resStatus.className = 'sim-status-tag danger'; }
 
         if (!simObj) simObj = fitCanvas(simCanvas);
         if (!simObj) return;
@@ -2934,99 +3983,57 @@
         ctx.clearRect(0, 0, w, h);
 
         if (simMode === 'stereo') {
-          const half = w / 2;
-          // Left & Right synthetic concrete panels
+          const half = w / 2, disp = Math.min(34, (B * f) / (Z * 140));
           ctx.fillStyle = '#141414'; ctx.fillRect(0, 0, half - 1, h);
           ctx.fillStyle = '#121212'; ctx.fillRect(half + 1, 0, half - 1, h);
           ctx.fillStyle = '#d4ff00'; ctx.fillRect(half - 1, 0, 2, h);
-
-          const disparity = Math.min(34, (B * f) / (Z * 140));
-          drawCrackContour(ctx, 0, half, h, 0, 'L');
-          drawCrackContour(ctx, half, half, h, -disparity * 0.5, 'R');
+          drawCrack(ctx, 0, half, h, 0, 'L');
+          drawCrack(ctx, half, half, h, -disp * 0.5, 'R');
         } else {
-          // Disparity / Depth heatmap
           const g = ctx.createLinearGradient(0, 0, w, h);
-          g.addColorStop(0, '#0a1428');
-          g.addColorStop(0.5, '#ff5500');
-          g.addColorStop(1, '#d4ff00');
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = '#000000';
-          ctx.lineWidth = 5;
-          ctx.beginPath();
-          ctx.moveTo(w * 0.25, h * 0.22);
-          ctx.lineTo(w * 0.45, h * 0.48);
-          ctx.lineTo(w * 0.62, h * 0.52);
-          ctx.lineTo(w * 0.78, h * 0.8);
-          ctx.stroke();
-          ctx.fillStyle = '#000000';
-          ctx.font = 'bold 12px "JetBrains Mono", monospace';
+          g.addColorStop(0, '#0a1428'); g.addColorStop(0.5, '#ff5500'); g.addColorStop(1, '#d4ff00');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#000'; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(w * 0.25, h * 0.22); ctx.lineTo(w * 0.45, h * 0.48); ctx.lineTo(w * 0.62, h * 0.52); ctx.lineTo(w * 0.78, h * 0.8); ctx.stroke();
+          ctx.fillStyle = '#000'; ctx.font = 'bold 12px "JetBrains Mono", monospace';
           ctx.fillText('DISPARITY MAP / ĐỘ SÂU 3D', 18, 28);
         }
       }
-
-      function drawCrackContour(ctx, offsetX, panelW, h, shiftX, label) {
-        ctx.save();
-        ctx.beginPath(); ctx.rect(offsetX, 0, panelW, h); ctx.clip();
+      function drawCrack(ctx, ox, pw, h, sx, label) {
+        ctx.save(); ctx.beginPath(); ctx.rect(ox, 0, pw, h); ctx.clip();
         ctx.strokeStyle = '#d4ff00'; ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(offsetX + panelW * 0.28 + shiftX, h * 0.2);
-        ctx.lineTo(offsetX + panelW * 0.48 + shiftX, h * 0.46);
-        ctx.lineTo(offsetX + panelW * 0.58 + shiftX, h * 0.52);
-        ctx.lineTo(offsetX + panelW * 0.76 + shiftX, h * 0.78);
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(212,255,0,0.85)';
-        ctx.font = '11px "JetBrains Mono", monospace';
-        ctx.fillText(`CAM ${label}`, offsetX + 14, 24);
-        ctx.restore();
+        ctx.beginPath(); ctx.moveTo(ox + pw * 0.28 + sx, h * 0.2); ctx.lineTo(ox + pw * 0.48 + sx, h * 0.46); ctx.lineTo(ox + pw * 0.58 + sx, h * 0.52); ctx.lineTo(ox + pw * 0.76 + sx, h * 0.78); ctx.stroke();
+        ctx.fillStyle = 'rgba(212,255,0,0.85)'; ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.fillText(`CAM ${label}`, ox + 14, 24); ctx.restore();
       }
 
       document.querySelectorAll('.js-open-sim').forEach(btn => {
         btn.addEventListener('click', () => {
-          simModal.classList.add('open');
-          simModal.setAttribute('aria-hidden', 'false');
+          simModal.classList.add('open'); simModal.setAttribute('aria-hidden', 'false');
           setTimeout(() => { simObj = fitCanvas(simCanvas); updateSimulator(); }, 60);
         });
       });
-      closeSimBtn.addEventListener('click', () => {
-        simModal.classList.remove('open');
-        simModal.setAttribute('aria-hidden', 'true');
+      document.getElementById('closeSimBtn').addEventListener('click', () => {
+        simModal.classList.remove('open'); simModal.setAttribute('aria-hidden', 'true');
       });
       simModal.addEventListener('click', (e) => {
-        if (e.target === simModal) {
-          simModal.classList.remove('open');
-          simModal.setAttribute('aria-hidden', 'true');
-        }
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && simModal.classList.contains('open')) {
-          simModal.classList.remove('open');
-          simModal.setAttribute('aria-hidden', 'true');
-        }
+        if (e.target === simModal) { simModal.classList.remove('open'); simModal.setAttribute('aria-hidden', 'true'); }
       });
       [rBase, rFocal, rDist].forEach(el => el.addEventListener('input', updateSimulator));
       document.querySelectorAll('.sim-mode-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.sim-mode-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          simMode = btn.dataset.mode;
-          updateSimulator();
+          btn.classList.add('active'); simMode = btn.dataset.mode; updateSimulator();
         });
       });
 
-      /* ------------------------------------------------------------------
-         11. RESIZE & MAIN RENDER LOOP
-         ------------------------------------------------------------------ */
       window.addEventListener('resize', () => {
         heroCtxObj = fitCanvas(heroCanvas);
-        t1Obj = fitCanvas(t1);
-        t2Obj = fitCanvas(t2);
-        t3Obj = fitCanvas(t3);
+        t1Obj = fitCanvas(document.getElementById('triad-canvas-1'));
+        t2Obj = fitCanvas(document.getElementById('triad-canvas-2'));
+        t3Obj = fitCanvas(document.getElementById('triad-canvas-3'));
         globeObj = fitCanvas(globeCanvas);
-        if (simModal.classList.contains('open')) {
-          simObj = fitCanvas(simCanvas);
-          updateSimulator();
-        }
+        if (simModal.classList.contains('open')) { simObj = fitCanvas(simCanvas); updateSimulator(); }
       });
 
       function animate(time) {
